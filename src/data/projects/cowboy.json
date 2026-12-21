@@ -1,0 +1,82 @@
+{
+  "title": "Cowboy",
+  "subtitle": "Blender, Nodes, Ref to 3D",
+  "section": "3d",
+  "order": 6,
+  "cover": "covers/cowboy-cover",
+  "coverHover": "covers/cowboy-hover",
+  "imageLabel": "render",
+  "masthead": {
+    "video": "cowboy/masthead",
+    "title": "Cowboy",
+    "text": "Sculpting from reference"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "This cowboy impressed me, so I tried to transmit his pose into 3D. Thanks to the Ekaterina Kuznetsova for this artwork.",
+      "space": 0
+    },
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "ArtStation",
+          "url": "https://www.artstation.com/ekaterinakuznetsovaart",
+          "icon": "artstation"
+        }
+      ],
+      "space": 20
+    },
+    {
+      "type": "text",
+      "text": "Artstation link",
+      "space": 16
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 0,
+      "images": [
+        {
+          "src": "cowboy/01"
+        },
+        {
+          "src": "cowboy/02"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 0,
+      "images": [
+        {
+          "src": "cowboy/03"
+        },
+        {
+          "src": "cowboy/04"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 0,
+      "images": [
+        {
+          "src": "cowboy/05"
+        },
+        {
+          "src": "cowboy/06"
+        },
+        {
+          "src": "cowboy/07"
+        }
+      ],
+      "space": 0
+    }
+  ]
+}

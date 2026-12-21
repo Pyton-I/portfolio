@@ -1,0 +1,295 @@
+{
+  "title": "U'DO Clay",
+  "subtitle": "Product Design. Rebranding, Character creation",
+  "section": "graphic",
+  "order": 2,
+  "cover": "covers/udo-clay-2d-cover",
+  "coverHover": "covers/udo-clay-2d-hover",
+  "imageLabel": "image",
+  "masthead": {
+    "video": "udo-clay-2d/masthead",
+    "title": "U'DO Clay",
+    "text": "Product Design | Rebranding | Character creation",
+    "fixed": true
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Managing the entire creative pipeline from complete rebranding and 2D/3D mascot creation to packaging design and advanced 3D visualization. My work is proven to drive exceptional commercial success; I led the launch of a flagship product that sold over 100,000 units in its first month, becoming a bestseller that displaced all key competitors.",
+      "space": 0
+    },
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "Order Now",
+          "url": "https://strateg.ua/ua/search?search=Clay"
+        }
+      ],
+      "space": 48
+    },
+    {
+      "type": "text",
+      "text": "## Introduction",
+      "space": 16
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 0,
+      "images": [
+        {
+          "src": "udo-clay-2d/01"
+        },
+        {
+          "src": "udo-clay-2d/02"
+        },
+        {
+          "src": "udo-clay-2d/03"
+        },
+        {
+          "src": "udo-clay-2d/04"
+        },
+        {
+          "src": "udo-clay-2d/05"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "udo-clay-2d/06",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "udo-clay-2d/07",
+      "space": 64
+    },
+    {
+      "type": "text",
+      "text": "## Logo and Character design",
+      "space": 16
+    },
+    {
+      "type": "image",
+      "src": "udo-clay-2d/08",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "udo-clay-2d/09",
+      "space": 40
+    },
+    {
+      "type": "text",
+      "text": "## Sketches of my Colleagues",
+      "space": 16
+    },
+    {
+      "type": "image",
+      "src": "udo-clay-2d/10",
+      "space": 64
+    },
+    {
+      "type": "text",
+      "text": "## Dream Zoo (Ліпотусики) Series",
+      "space": 16
+    },
+    {
+      "type": "image",
+      "src": "udo-clay-2d/11",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "udo-clay-2d/12",
+      "space": 64
+    },
+    {
+      "type": "text",
+      "text": "## Dinosaurs Series",
+      "space": 16
+    },
+    {
+      "type": "image",
+      "src": "udo-clay-2d/13",
+      "space": 40
+    },
+    {
+      "type": "text",
+      "text": "## Christmas Bundle",
+      "space": 12
+    },
+    {
+      "type": "columns",
+      "columns": [
+        {
+          "width": 67.0,
+          "blocks": [
+            {
+              "type": "image",
+              "src": "udo-clay-2d/14",
+              "space": 40
+            }
+          ]
+        },
+        {
+          "width": 33.0,
+          "blocks": [
+            {
+              "type": "grid",
+              "columns": 1,
+              "gap": 8,
+              "images": [
+                {
+                  "src": "udo-clay-2d/15"
+                },
+                {
+                  "src": "udo-clay-2d/16"
+                }
+              ],
+              "space": 40
+            }
+          ]
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "text",
+      "text": "## Cans",
+      "space": 12
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 0,
+      "images": [
+        {
+          "src": "udo-clay-2d/17"
+        },
+        {
+          "src": "udo-clay-2d/18"
+        }
+      ],
+      "space": 40
+    },
+    {
+      "type": "text",
+      "text": "## Foam Toys Series",
+      "space": 16
+    },
+    {
+      "type": "grid",
+      "columns": 4,
+      "gap": 0,
+      "images": [
+        {
+          "src": "udo-clay-2d/19"
+        },
+        {
+          "src": "udo-clay-2d/20"
+        },
+        {
+          "src": "udo-clay-2d/21"
+        },
+        {
+          "src": "udo-clay-2d/22"
+        },
+        {
+          "src": "udo-clay-2d/23"
+        },
+        {
+          "src": "udo-clay-2d/24"
+        }
+      ],
+      "space": 64
+    },
+    {
+      "type": "text",
+      "text": "## Some Product Layouts",
+      "space": 16
+    },
+    {
+      "type": "grid",
+      "columns": 4,
+      "gap": 0,
+      "images": [
+        {
+          "src": "udo-clay-2d/25"
+        },
+        {
+          "src": "udo-clay-2d/26"
+        },
+        {
+          "src": "udo-clay-2d/27"
+        },
+        {
+          "src": "udo-clay-2d/28"
+        },
+        {
+          "src": "udo-clay-2d/29"
+        },
+        {
+          "src": "udo-clay-2d/30"
+        },
+        {
+          "src": "udo-clay-2d/31"
+        },
+        {
+          "src": "udo-clay-2d/32"
+        },
+        {
+          "src": "udo-clay-2d/33"
+        },
+        {
+          "src": "udo-clay-2d/34"
+        },
+        {
+          "src": "udo-clay-2d/35"
+        },
+        {
+          "src": "udo-clay-2d/36"
+        },
+        {
+          "src": "udo-clay-2d/37"
+        },
+        {
+          "src": "udo-clay-2d/38"
+        },
+        {
+          "src": "udo-clay-2d/39"
+        },
+        {
+          "src": "udo-clay-2d/40"
+        },
+        {
+          "src": "udo-clay-2d/41"
+        },
+        {
+          "src": "udo-clay-2d/42"
+        },
+        {
+          "src": "udo-clay-2d/43"
+        },
+        {
+          "src": "udo-clay-2d/44"
+        },
+        {
+          "src": "udo-clay-2d/45"
+        },
+        {
+          "src": "udo-clay-2d/46"
+        },
+        {
+          "src": "udo-clay-2d/47"
+        },
+        {
+          "src": "udo-clay-2d/48"
+        }
+      ],
+      "space": 32
+    }
+  ]
+}

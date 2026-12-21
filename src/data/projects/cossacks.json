@@ -1,0 +1,26 @@
+{
+  "title": "«Cossacks» Board Game",
+  "subtitle": "Illustrator, Photoshop, Midjourney",
+  "section": "graphic",
+  "order": 5,
+  "cover": "covers/cossacks-cover",
+  "coverHover": "covers/cossacks-hover",
+  "imageLabel": "image",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "cossacks/01",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "cossacks/02",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "cossacks/03",
+      "space": 0
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+---
+import { media, url } from '../lib/site';
+interface Props { id: string; alt: string; sizes?: string; eager?: boolean; class?: string }
+const { id, alt, sizes = '100vw', eager = false, class: cls } = Astro.props;
+const m = media(id);
+const files = m.files!;
+---
+<img
+  class={cls}
+  src={url(files.at(-1)![1])}
+  srcset={files.length > 1 ? files.map(([w, f]) => `${url(f)} ${w}w`).join(', ') : undefined}
+  sizes={files.length > 1 ? sizes : undefined}
+  width={m.width} height={m.height} alt={alt}
+  loading={eager ? 'eager' : 'lazy'} decoding="async"
+/>

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+---
+<Base title="Contact" active="contact">
+  <div class="page-header"><h1>Contact</h1></div>
+  <form class="contact" data-to={SITE.email}>
+    <label>Name *<input name="name" placeholder="Your Name..." autocomplete="name" required /></label>
+    <label>Email Address *<input name="email" type="email" placeholder="Your Email Address..." autocomplete="email" required /></label>
+    <label>Message *<textarea name="message" placeholder="Your Message..." required></textarea></label>
+    <button>Submit</button>
+  </form>
+</Base>
+<script>
+  // На GitHub Pages нет сервера: форма открывает готовое письмо в почтовой программе посетителя
+  const form = document.querySelector<HTMLFormElement>('form.contact')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const body = `${d.get('message')}\n\n${d.get('name')}\n${d.get('email')}`;
+    location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Pyton Portfolio')}&body=${encodeURIComponent(body)}`;
+  });
+</script>

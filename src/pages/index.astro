@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import Covers from '../components/Covers.astro';
+import { section } from '../lib/site';
+---
+<Base active="graphic"><Covers projects={await section('graphic')} /></Base>

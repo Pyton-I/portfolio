@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import Covers from '../components/Covers.astro';
+import { section } from '../lib/site';
+---
+<Base title="3D Design" active="3d" image="media/covers/viking-axe-cover-og.jpg"><Covers projects={await section('3d')} /></Base>

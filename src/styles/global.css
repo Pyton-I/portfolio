@@ -1,0 +1,150 @@
+/* Figtree (латиница) и Mulish (кириллица) подогнаны size-adjust под высоту букв прежнего шрифта */
+@font-face { font-family: Site; src: url('../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; size-adjust: 97%; unicode-range: U+0000-02FF, U+1E00-1EFF, U+2000-20CF, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: Site; src: url('../../node_modules/@fontsource-variable/mulish/files/mulish-cyrillic-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; size-adjust: 94.5%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+:root { --bg: #1a1b1d; --panel: #1e1f21; --light: #eee; --text: #888; --nav: #555; --caption: #59595a; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+body { margin: 0; color: var(--text); font: 300 18px/24px Site, 'Helvetica Neue', Arial, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3, p, figure { margin: 0; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--light); outline-offset: 3px; }
+
+/* шапка */
+.page { position: relative; z-index: 1; background: var(--bg); }
+.site-header { position: relative; background: var(--panel); padding: 64px 0 32px; text-align: center; }
+.logo { display: block; width: fit-content; margin: 0 auto; color: var(--light); font-size: 48px; font-weight: 700; line-height: 18px; }
+.burger { display: none; }
+nav { display: flex; justify-content: center; gap: 37px; padding-top: 48px; color: var(--nav); font-size: 36px; line-height: 32px; }
+nav a:hover, nav a[aria-current] { color: var(--light); }
+nav a[aria-current] { font-weight: 500; }
+nav a[aria-current][href$='/contact/'] { font-weight: 700; }
+.social { display: flex; justify-content: center; gap: 15px; padding-top: 18px; color: var(--nav); }
+.social a { display: grid; place-items: center; width: 30px; height: 30px; }
+.social a:hover { color: var(--light); }
+
+main { max-width: 1400px; margin: 0 auto; }
+footer { padding: 60px 5%; text-align: center; color: var(--nav); line-height: 18px; }
+footer span { margin-right: 10px; }
+footer a:hover { color: var(--light); }
+
+/* обложки */
+.covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2%; max-width: calc(100vw - 24px); margin: 0 auto; padding-top: 64px; }
+.cover { display: block; padding-bottom: 8%; text-align: center; }
+.cover-image { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: #212224; }
+.cover-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover-image .hover { visibility: hidden; }
+.cover-image::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; transition: background-color .2s, opacity .2s; }
+@media (hover: hover) {
+  .cover:hover .hover { visibility: visible; }
+  .cover:hover .cover-image::after { background: #919191; opacity: .1; }
+}
+.cover:focus-visible .cover-image::after { background: #919191; opacity: .1; }
+.cover h2 { padding: 0 5%; margin-top: 3.5%; color: var(--light); font-size: 24px; font-weight: 700; line-height: 28px; }
+.cover p { padding: 0 5%; color: var(--caption); font-size: 14px; line-height: 32px; }
+
+/* первый экран с видео */
+.masthead { position: relative; display: grid; place-items: center; height: 100vh; height: 100svh; padding: 0 5%; overflow: hidden; background: #000; text-align: center; color: #d9d9d9; }
+.masthead.fixed { position: sticky; top: 0; }
+.masthead > video, .masthead > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .43; }
+.masthead > div { position: relative; max-width: 800px; padding-bottom: 30px; font-size: 32px; font-weight: 400; line-height: 28px; }
+.masthead-title { margin-bottom: 32px; color: #fff; font-size: 80px; font-weight: 700; line-height: 80px; }
+.masthead .arrow { position: absolute; bottom: 43px; left: calc(50% - 30px); width: 60px; height: 40px; }
+.masthead .arrow::after { content: ''; position: absolute; left: 15px; top: 0; width: 30px; height: 30px; border: solid #fff; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+
+/* страница проекта */
+.page-header { max-width: 800px; margin: 0 auto; padding: 32px 0 16px; text-align: center; }
+.page-header h1 { color: var(--light); font-size: 48px; font-weight: 700; line-height: 70px; }
+.page-header p { margin-top: -3px; padding-bottom: 13px; font-size: 21px; font-weight: 400; line-height: 24px; }
+.page-header .intro { margin: 0 0 3px; padding: 0; font-size: 20px; font-weight: 300; line-height: 28px; }
+
+.block { margin: 0; }
+.block.text { max-width: 800px; margin-inline: auto; text-align: center; }
+.text > * { margin: 0; padding-bottom: 12px; }
+.text h2 { color: #fff; font-size: 32px; font-weight: 700; line-height: 36px; }
+.text h3 { color: #fff; font-size: 24px; font-weight: 700; line-height: 28px; }
+.text a { color: #4f7fd1; }
+.text a:hover { filter: brightness(1.25); }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.links a, .links span { padding: 0 30px; border-radius: 100px; background: #fff; color: #111; font: 700 14px/40px Arial, sans-serif; }
+.links a:hover { background: rgb(255 255 255 / .75); }
+.links a.round { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; background: rgb(255 255 255 / .1); color: #fff; }
+.links a.round:hover { background: rgb(255 255 255 / .3); }
+.image a { display: block; margin: 0 auto; }
+.grid, .row { display: flex; gap: var(--gap); }
+.grid { flex-direction: column; }
+.columns { display: flex; align-items: flex-start; gap: 8px; }
+.columns > div { flex: 1 1 0; min-width: 0; }
+.row a { position: relative; flex: 1 1 0; min-width: 0; }
+.row img { width: 100%; }
+.caption { position: absolute; inset: auto 0 0; padding: 24px 12px 10px; background: linear-gradient(transparent, rgb(0 0 0 / .6)); color: #fff; font-size: 14px; text-align: center; }
+figcaption { padding-top: 12px; font-size: 14px; line-height: 18px; text-align: center; }
+.video video { margin: 0 auto; }
+.model model-viewer { display: block; width: 100%; height: min(75vh, 800px); background: var(--panel); }
+a[data-zoom] { cursor: zoom-in; }
+
+/* форма */
+.contact { max-width: 500px; margin: 40px auto; text-align: center; }
+.contact label { display: block; margin-bottom: 16px; font: 700 14px/14px Arial, sans-serif; text-align: left; }
+.contact input, .contact textarea { display: block; width: 100%; height: 42px; margin-top: 10px; padding: 0 12px; border: 1px solid var(--bg); border-radius: 3px; background: #2a2b2d; color: #b5b5b5; font: 300 18px/24px Site, sans-serif; }
+.contact textarea { height: 132px; padding-block: 13px; resize: vertical; }
+.contact ::placeholder { color: rgb(181 181 181 / .4); }
+.contact button { height: 40px; padding: 0 36px; border: 1px solid rgb(99 99 99 / .6); border-radius: 4px; background: none; color: #c2c2c2; font: 600 16px/1 Site, sans-serif; cursor: pointer; }
+.contact button:hover { border-color: rgb(255 255 255 / .3); color: #fff; }
+
+#lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(0 0 0 / .92); }
+#lightbox img { width: 100%; height: 100%; object-fit: scale-down; }
+#lightbox button { position: absolute; width: 48px; height: 48px; border: 0; background: rgb(0 0 0 / .35); color: #fff; font: 300 34px/1 Site, sans-serif; cursor: pointer; }
+#lightbox .prev { left: 0; top: calc(50% - 24px); }
+#lightbox .next { right: 0; top: calc(50% - 24px); }
+#lightbox .close { right: 0; top: 0; }
+
+/* внутри проектов остаются поля по краям */
+@media (max-width: 1500px) { main:not(:has(.covers)) { padding: 0 5%; } }
+
+@media (max-width: 932px) {
+  main { padding: 0 5%; }
+  .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; padding-top: 29px; }
+  .cover h2 { font-size: 18px; line-height: 21px; }
+  .cover p { line-height: 20px; }
+  .site-header { padding: 40px 5%; }
+  .logo { font-size: 36px; }
+  .burger { position: absolute; z-index: 3; top: 50%; right: calc(5% - 10px); display: grid; align-content: center; gap: 4px; width: 44px; height: 44px; margin-top: -22px; padding: 0 10px; border: 0; background: none; cursor: pointer; }
+  .burger i { height: 2px; background: var(--light); }
+  .menu { display: none; }
+  .menu-open { overflow: hidden; }
+  .menu-open .menu { position: fixed; inset: 0; z-index: 2; display: grid; align-content: center; background: var(--panel); }
+  .menu-open .burger { position: fixed; top: 40px; }
+  nav { flex-direction: column; gap: 30px; padding: 0; font-size: 22px; }
+  .social { gap: 20px; padding-top: 40px; }
+  .social a { width: 42px; height: 42px; }
+  .masthead { height: 80vh; height: 80svh; }
+  .masthead-title { margin-bottom: 18px; font-size: 34px; line-height: 34px; }
+  .masthead > div { font-size: 18px; line-height: 22px; }
+  .page-header { padding: 18px 0 11px; }
+  .page-header h1 { font-size: 30px; line-height: 44px; }
+  .page-header p { padding-bottom: 11px; font-size: 17px; line-height: 21px; }
+  .page-header .intro { font-size: 17px; line-height: 24px; }
+  .text { font-size: 16px; line-height: 22px; }
+  .text h2 { font-size: 26px; line-height: 30px; }
+  .text h3 { font-size: 21px; line-height: 25px; }
+  footer { padding-block: 28px; font-size: 14px; }
+}
+@media (max-width: 600px) {
+  .row, .columns { flex-direction: column; }
+  .columns { align-items: stretch; }
+  .image a { width: auto !important; }
+}
+@media (max-width: 540px) {
+  .site-header { padding-block: 30px; }
+  .logo { font-size: 24px; line-height: 21px; }
+  .covers { grid-template-columns: minmax(0, 1fr); padding-top: 25px; }
+  .cover h2 { font-size: 17px; }
+  .masthead-title { font-size: 29px; line-height: 29px; }
+  .masthead > div { font-size: 17px; }
+  .page-header h1 { font-size: 25px; line-height: 36px; }
+  .page-header p { font-size: 15px; line-height: 19px; }
+  .page-header .intro { font-size: 15px; line-height: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

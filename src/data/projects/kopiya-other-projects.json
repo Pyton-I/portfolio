@@ -1,0 +1,495 @@
+{
+  "title": "Other Projects",
+  "subtitle": "",
+  "section": "graphic",
+  "order": 9,
+  "cover": "covers/kopiya-other-projects-cover",
+  "coverHover": "covers/kopiya-other-projects-hover",
+  "imageLabel": "image",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "## «Пухляши!»\n\nCreative kit with fabric scraps",
+      "space": 12
+    },
+    {
+      "type": "columns",
+      "columns": [
+        {
+          "width": 6.0,
+          "blocks": [
+            {
+              "type": "video",
+              "src": "kopiya-other-projects/video-1",
+              "space": 0
+            }
+          ]
+        },
+        {
+          "width": 19.0,
+          "blocks": [
+            {
+              "type": "image",
+              "src": "kopiya-other-projects/01",
+              "space": 0
+            }
+          ]
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "columns",
+      "columns": [
+        {
+          "width": 151.0,
+          "blocks": [
+            {
+              "type": "grid",
+              "columns": 2,
+              "gap": 0,
+              "images": [
+                {
+                  "src": "kopiya-other-projects/02"
+                },
+                {
+                  "src": "kopiya-other-projects/03"
+                },
+                {
+                  "src": "kopiya-other-projects/04"
+                },
+                {
+                  "src": "kopiya-other-projects/05"
+                }
+              ],
+              "space": 64
+            }
+          ]
+        },
+        {
+          "width": 49.0,
+          "blocks": [
+            {
+              "type": "grid",
+              "columns": 1,
+              "gap": 4,
+              "images": [
+                {
+                  "src": "kopiya-other-projects/06"
+                },
+                {
+                  "src": "kopiya-other-projects/07"
+                },
+                {
+                  "src": "kopiya-other-projects/08"
+                },
+                {
+                  "src": "kopiya-other-projects/09"
+                }
+              ],
+              "space": 40
+            }
+          ]
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "text",
+      "text": "## «Муркотіння»\n\n14th february game for couple",
+      "space": 12
+    },
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "Order",
+          "url": "https://strateg.ua/ua/nastilna-gra-strateg-murkotinnya-kartkova-ukrayinskoyu-movoyu-30531"
+        }
+      ],
+      "space": 16
+    },
+    {
+      "type": "columns",
+      "columns": [
+        {
+          "width": 31.0,
+          "blocks": [
+            {
+              "type": "image",
+              "src": "kopiya-other-projects/10",
+              "space": 64
+            }
+          ]
+        },
+        {
+          "width": 19.0,
+          "blocks": [
+            {
+              "type": "grid",
+              "columns": 2,
+              "gap": 0,
+              "images": [
+                {
+                  "src": "kopiya-other-projects/11"
+                },
+                {
+                  "src": "kopiya-other-projects/12"
+                },
+                {
+                  "src": "kopiya-other-projects/13"
+                }
+              ],
+              "space": 0
+            }
+          ]
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "text",
+      "text": "## «Хто я?»\n\nChristmas card version of \"Who am I?\" game",
+      "space": 12
+    },
+    {
+      "type": "columns",
+      "columns": [
+        {
+          "width": 31.0,
+          "blocks": [
+            {
+              "type": "image",
+              "src": "kopiya-other-projects/14",
+              "space": 64
+            }
+          ]
+        },
+        {
+          "width": 19.0,
+          "blocks": [
+            {
+              "type": "grid",
+              "columns": 2,
+              "gap": 10,
+              "images": [
+                {
+                  "src": "kopiya-other-projects/15"
+                },
+                {
+                  "src": "kopiya-other-projects/16"
+                },
+                {
+                  "src": "kopiya-other-projects/17"
+                }
+              ],
+              "space": 40
+            }
+          ]
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "text",
+      "text": "## Odesa Opera\n\nwood laser cutting",
+      "space": 12
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 0,
+      "images": [
+        {
+          "src": "kopiya-other-projects/18"
+        },
+        {
+          "src": "kopiya-other-projects/19"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 0,
+      "images": [
+        {
+          "src": "kopiya-other-projects/20"
+        },
+        {
+          "src": "kopiya-other-projects/21"
+        },
+        {
+          "src": "kopiya-other-projects/22"
+        }
+      ],
+      "space": 64
+    },
+    {
+      "type": "text",
+      "text": "## «Крок до ліжка»",
+      "space": 0
+    },
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "Order",
+          "url": "https://strateg.ua/ua/nastilna-gra-strateg-krok-do-lizhka-18-ukrayinskoyu-movoyu-30376"
+        }
+      ],
+      "space": 16
+    },
+    {
+      "type": "columns",
+      "columns": [
+        {
+          "width": 117.0,
+          "blocks": [
+            {
+              "type": "image",
+              "src": "kopiya-other-projects/23",
+              "space": 64
+            }
+          ]
+        },
+        {
+          "width": 83.0,
+          "blocks": [
+            {
+              "type": "grid",
+              "columns": 2,
+              "gap": 0,
+              "images": [
+                {
+                  "src": "kopiya-other-projects/24"
+                },
+                {
+                  "src": "kopiya-other-projects/25"
+                },
+                {
+                  "src": "kopiya-other-projects/26"
+                }
+              ],
+              "space": 0
+            }
+          ]
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "text",
+      "text": "## «Football» economic game\n\nMonopoly-like board game",
+      "space": 12
+    },
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "Order",
+          "url": "https://strateg.ua/ua/igra-futbolnaja-monopolijarus-1"
+        }
+      ],
+      "space": 16
+    },
+    {
+      "type": "columns",
+      "columns": [
+        {
+          "width": 97.0,
+          "blocks": [
+            {
+              "type": "image",
+              "src": "kopiya-other-projects/27",
+              "space": 0
+            }
+          ]
+        },
+        {
+          "width": 103.0,
+          "blocks": [
+            {
+              "type": "grid",
+              "columns": 2,
+              "gap": 8,
+              "images": [
+                {
+                  "src": "kopiya-other-projects/28"
+                },
+                {
+                  "src": "kopiya-other-projects/29"
+                },
+                {
+                  "src": "kopiya-other-projects/30"
+                },
+                {
+                  "src": "kopiya-other-projects/31"
+                }
+              ],
+              "space": 0
+            }
+          ]
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "columns",
+      "columns": [
+        {
+          "width": 141.0,
+          "blocks": [
+            {
+              "type": "image",
+              "src": "kopiya-other-projects/32",
+              "space": 64
+            }
+          ]
+        },
+        {
+          "width": 59.0,
+          "blocks": [
+            {
+              "type": "grid",
+              "columns": 1,
+              "gap": 0,
+              "images": [
+                {
+                  "src": "kopiya-other-projects/33"
+                },
+                {
+                  "src": "kopiya-other-projects/34"
+                }
+              ],
+              "space": 40
+            }
+          ]
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "text",
+      "text": "## «Менеджер» economic game\n\nMonopoly-like board game",
+      "space": 12
+    },
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "Order",
+          "url": "https://strateg.ua/ua/nastilna-gra-strateg-menedzher-ukrayinskoyu-movoyu-30342-1"
+        }
+      ],
+      "space": 16
+    },
+    {
+      "type": "columns",
+      "columns": [
+        {
+          "width": 119.0,
+          "blocks": [
+            {
+              "type": "image",
+              "src": "kopiya-other-projects/35",
+              "space": 64
+            }
+          ]
+        },
+        {
+          "width": 81.0,
+          "blocks": [
+            {
+              "type": "grid",
+              "columns": 2,
+              "gap": 0,
+              "images": [
+                {
+                  "src": "kopiya-other-projects/36"
+                },
+                {
+                  "src": "kopiya-other-projects/37"
+                },
+                {
+                  "src": "kopiya-other-projects/38"
+                }
+              ],
+              "space": 40
+            }
+          ]
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "text",
+      "text": "## «Sherlock»\n\n«Yes or not»-like card game",
+      "space": 0
+    },
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "Dark Edition",
+          "url": "https://strateg.ua/ua/kartkova-gra-strateg-kryminalne-rozsliduvannya-rozvazhalna-ukrayinskoyu-movoyu-30418"
+        },
+        {
+          "label": "Red Edition"
+        }
+      ],
+      "space": 32
+    },
+    {
+      "type": "columns",
+      "columns": [
+        {
+          "width": 153.0,
+          "blocks": [
+            {
+              "type": "grid",
+              "columns": 2,
+              "gap": 0,
+              "images": [
+                {
+                  "src": "kopiya-other-projects/39"
+                },
+                {
+                  "src": "kopiya-other-projects/40"
+                }
+              ],
+              "space": 64
+            }
+          ]
+        },
+        {
+          "width": 47.0,
+          "blocks": [
+            {
+              "type": "grid",
+              "columns": 2,
+              "gap": 8,
+              "images": [
+                {
+                  "src": "kopiya-other-projects/41"
+                },
+                {
+                  "src": "kopiya-other-projects/42"
+                },
+                {
+                  "src": "kopiya-other-projects/43"
+                },
+                {
+                  "src": "kopiya-other-projects/44"
+                }
+              ],
+              "space": 40
+            }
+          ]
+        }
+      ],
+      "space": 0
+    }
+  ]
+}

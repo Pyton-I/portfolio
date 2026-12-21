@@ -1,0 +1,113 @@
+{
+  "title": "Viking Axe",
+  "subtitle": "Blender, SbPainter, Photoshop, Retop, UV, PBR, LODs, Ref to 3D",
+  "section": "3d",
+  "order": 3,
+  "cover": "covers/viking-axe-cover",
+  "coverHover": "covers/viking-axe-hover",
+  "imageLabel": "render",
+  "masthead": {
+    "video": "viking-axe/masthead",
+    "title": "Viking Axe",
+    "text": "Modeling from reference"
+  },
+  "blocks": [
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "Etsy",
+          "url": "https://www.etsy.com/listing/1050537461/topor-voina-vikinga-iz-uglerodistoj",
+          "icon": "etsy"
+        }
+      ],
+      "space": 20
+    },
+    {
+      "type": "text",
+      "text": "## Render result\n\nOne of the orders to recreate an Axe from the Etsy marketplace. Though it takes about 8 hours, but showcases my skills in Modeling, PBR texturing, retopology and LODs creation, all of which are crucial for creating game-ready models.",
+      "space": 16
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 0,
+      "images": [
+        {
+          "src": "viking-axe/01"
+        },
+        {
+          "src": "viking-axe/02"
+        },
+        {
+          "src": "viking-axe/03"
+        },
+        {
+          "src": "viking-axe/04"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 0,
+      "images": [
+        {
+          "src": "viking-axe/05"
+        },
+        {
+          "src": "viking-axe/06"
+        },
+        {
+          "src": "viking-axe/07"
+        }
+      ],
+      "space": 32
+    },
+    {
+      "type": "text",
+      "text": "## Retopology and LODs\n\nI made three LOD models: 500, 1k and 5k polys. The retopology has 1k polygons and other models were made with Decimate and Subdivision modifiers.",
+      "space": 16
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 0,
+      "images": [
+        {
+          "src": "viking-axe/08"
+        },
+        {
+          "src": "viking-axe/09"
+        },
+        {
+          "src": "viking-axe/10"
+        }
+      ],
+      "space": 32
+    },
+    {
+      "type": "text",
+      "text": "## Highpoly model\n\nThe pattern on metal was sculpted with mask. I get a B&W image from Photoshop and the leather texture from Substance Sampler.",
+      "space": 16
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 0,
+      "images": [
+        {
+          "src": "viking-axe/11"
+        },
+        {
+          "src": "viking-axe/12"
+        },
+        {
+          "src": "viking-axe/13"
+        }
+      ],
+      "space": 32
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<dialog id="lightbox" aria-label="Image viewer">
+  <img alt="" />
+  <button class="prev" aria-label="Previous image">‹</button>
+  <button class="next" aria-label="Next image">›</button>
+  <button class="close" aria-label="Close">×</button>
+</dialog>
+<script>
+  const box = document.querySelector<HTMLDialogElement>('#lightbox')!;
+  const img = box.querySelector('img')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a[data-zoom]')];
+  let at = 0;
+  const show = (i: number) => {
+    at = (i + links.length) % links.length;
+    img.src = links[at].href;
+    img.alt = links[at].querySelector('img')?.alt ?? '';
+  };
+  links.forEach((a, i) => a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); show(i); box.showModal();
+  }));
+  box.querySelector('.prev')!.addEventListener('click', () => show(at - 1));
+  box.querySelector('.next')!.addEventListener('click', () => show(at + 1));
+  box.addEventListener('click', (e) => { if (!(e.target as Element).matches('.prev, .next')) box.close(); });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+  let x = 0;
+  box.addEventListener('touchstart', (e) => { x = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', (e) => {
+    const d = e.changedTouches[0].clientX - x;
+    if (Math.abs(d) > 50) { e.preventDefault(); show(at + (d < 0 ? 1 : -1)); }
+  });
+</script>

@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Picture from './Picture.astro';
+import { url } from '../lib/site';
+interface Props { projects: CollectionEntry<'projects'>[] }
+const { projects } = Astro.props;
+const sizes = '(max-width: 540px) 92vw, (max-width: 932px) 45vw, 450px';
+---
+<div class="covers">
+  {projects.map(({ id, data: p }, i) => {
+    const Tag = p.draft ? 'div' : 'a';
+    return (
+      <Tag class="cover" href={p.draft ? undefined : url(`${id}/`)}>
+        <div class="cover-image">
+          <Picture id={p.cover} alt={p.title} sizes={sizes} eager={i < 3} />
+          {p.coverHover && <Picture id={p.coverHover} alt="" sizes={sizes} class="hover" />}
+        </div>
+        <h2>{p.title}</h2>
+        {p.subtitle && <p>{p.subtitle}</p>}
+      </Tag>
+    );
+  })}
+</div>

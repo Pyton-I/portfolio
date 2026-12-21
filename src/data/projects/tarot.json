@@ -1,0 +1,56 @@
+{
+  "title": "Tarot deck",
+  "subtitle": "Fortune Teller Cards, Illustrator, Printable",
+  "section": "graphic",
+  "order": 6,
+  "cover": "covers/tarot-cover",
+  "coverHover": "covers/tarot-hover",
+  "imageLabel": "image",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "## Order now",
+      "space": 0
+    },
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "Tarot Purple",
+          "url": "https://strateg.ua/ua/gadalni-karti-strateg-taro-78sht-30482"
+        },
+        {
+          "label": "Tarot Gold",
+          "url": "https://strateg.ua/ua/gadalni-karti-strateg-taro-78sht-30483"
+        }
+      ],
+      "space": 32
+    },
+    {
+      "type": "image",
+      "src": "tarot/01",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "tarot/02",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "tarot/03",
+      "space": 32
+    },
+    {
+      "type": "text",
+      "text": "## Preview version",
+      "space": 12
+    },
+    {
+      "type": "image",
+      "src": "tarot/04",
+      "width": 60,
+      "space": 0
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": "Archer Elf",
+  "subtitle": "Blender, Nodes, Ref to 3D",
+  "section": "3d",
+  "order": 5,
+  "cover": "covers/elf-archer-cover",
+  "coverHover": "covers/elf-archer-hover",
+  "imageLabel": "render",
+  "masthead": {
+    "video": "elf-archer/masthead",
+    "title": "Archer Elf",
+    "text": "Sculpting from reference"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Unfortunately, I lost the link for this reference and couldn't find it. It was like any other face sculpting I've done, but after a while I found the reference really great for creating a 3D character. So I tried to transmit it into 3D.",
+      "space": 25
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 0,
+      "images": [
+        {
+          "src": "elf-archer/01"
+        },
+        {
+          "src": "elf-archer/02"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 0,
+      "images": [
+        {
+          "src": "elf-archer/03"
+        },
+        {
+          "src": "elf-archer/04"
+        },
+        {
+          "src": "elf-archer/05"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "elf-archer/06",
+      "space": 0
+    }
+  ]
+}

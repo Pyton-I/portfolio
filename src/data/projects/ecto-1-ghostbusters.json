@@ -1,0 +1,31 @@
+{
+  "title": "Ecto-1 from Ghostbusters",
+  "subtitle": "3Ds Max, SbPainter, Course «IT-Step»",
+  "section": "3d",
+  "order": 7,
+  "cover": "covers/ecto-1-ghostbusters-cover",
+  "coverHover": "covers/ecto-1-ghostbusters-hover",
+  "imageLabel": "render",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "ecto-1-ghostbusters/01",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "ecto-1-ghostbusters/02",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "ecto-1-ghostbusters/03",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "ecto-1-ghostbusters/04",
+      "space": 40
+    }
+  ]
+}

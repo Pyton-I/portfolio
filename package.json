@@ -1,0 +1,22 @@
+{
+  "name": "portfolio",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "media": "node scripts/media.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/mulish": "^5.3.1",
+    "@google/model-viewer": "^4.4.0",
+    "astro": "^7.5.2",
+    "marked": "^18.4.2"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}

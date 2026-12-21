@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Blocks from '../components/Blocks.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { media, url } from '../lib/site';
+
+export async function getStaticPaths() {
+  const all = await getCollection('projects', (p) => !p.data.draft);
+  return all.map((project) => ({ params: { slug: project.id }, props: { project: project.data } }));
+}
+const { project: p } = Astro.props;
+const head = p.masthead;
+const v = head?.video ? media(head.video) : undefined;
+const description = p.description ?? p.intro ?? [p.title, head?.text, p.subtitle].filter(Boolean).join('. ');
+---
+<Base title={p.title} description={description} active={p.section} image={media(p.cover).og}>
+  {head && (
+    <section class:list={['masthead', { fixed: head.fixed }]} slot="masthead">
+      {v && <video src={url(v.video!)} poster={url(v.poster!)} width={v.width} height={v.height} autoplay loop muted playsinline aria-hidden="true" />}
+      {head.image && <img src={url(media(head.image).files!.at(-1)![1])} alt="" />}
+      <div>
+        <p class="masthead-title">{head.title}</p>
+        {head.text && <p>{head.text}</p>}
+      </div>
+      <a class="arrow" href="#top" aria-label="Scroll down"></a>
+    </section>
+  )}
+  <div class="page-header">
+    <h1>{p.title}</h1>
+    {p.intro && <p class="intro">{p.intro}</p>}
+    {p.subtitle && <p>{p.subtitle}</p>}
+  </div>
+  <Blocks project={p} blocks={p.blocks} />
+</Base>
+<Lightbox />

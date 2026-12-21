@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { SITE, url } from '../lib/site';
+interface Props { title?: string; description?: string; image?: string; active?: 'graphic' | '3d' | 'contact'; canonical?: string; noindex?: boolean }
+const { title, description = SITE.description, image = 'media/covers/taxatecka-cover-og.jpg', active, canonical, noindex } = Astro.props;
+const full = title ? `${SITE.title} - ${title}` : SITE.title;
+const abs = (p: string) => new URL(url(p), Astro.site).href;
+const link = canonical !== undefined ? abs(canonical) : new URL(Astro.url.pathname, Astro.site).href;
+const nav = [
+  { key: 'graphic', label: 'Graphic Design', to: '' },
+  { key: '3d', label: '3D Design', to: '3d-design/' },
+  { key: 'contact', label: 'Contact', to: 'contact/' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={link} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={link} />}
+    <meta property="og:image" content={abs(image)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1e1f21" />
+    <link rel="icon" type="image/jpeg" href={url('icon-180.jpg')} />
+    <link rel="apple-touch-icon" href={url('icon-180.jpg')} />
+  </head>
+  <body>
+    <slot name="masthead" />
+    <div class="page">
+      <header class="site-header" id="top">
+        <a class="logo" href={url()}>{SITE.name}</a>
+        <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+        <div class="menu" id="menu">
+          <nav aria-label="Main">
+            {nav.map((n) => <a href={url(n.to)} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>)}
+          </nav>
+          <p class="social">
+            {SITE.social.map((s) => (
+              <a href={s.url} aria-label={s.label} title={s.label} target={s.icon === 'email' ? undefined : '_blank'} rel="noopener"><Icon name={s.icon} size={s.size} /></a>
+            ))}
+          </p>
+        </div>
+      </header>
+      <main><slot /></main>
+      <footer><a href="#top"><span>↑</span>Back to Top</a></footer>
+    </div>
+    <script>
+      const burger = document.querySelector('.burger')!;
+      const toggle = (open: boolean) => {
+        document.documentElement.classList.toggle('menu-open', open);
+        burger.setAttribute('aria-expanded', String(open));
+      };
+      burger.addEventListener('click', () => toggle(burger.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+      matchMedia('(min-width: 933px)').addEventListener('change', () => toggle(false));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "title": "«Incognito» Board Game",
+  "subtitle": "Illustrator, Photoshop, Midjourney, Printable",
+  "section": "graphic",
+  "order": 4,
+  "cover": "covers/incognito-cover",
+  "coverHover": "covers/incognito-hover",
+  "imageLabel": "image",
+  "blocks": [
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "Order Now",
+          "url": "https://strateg.ua/ua/nastilna-gra-strateg-inkognito-30111-1"
+        }
+      ],
+      "space": 32
+    },
+    {
+      "type": "image",
+      "src": "incognito/01",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "incognito/02",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "incognito/03",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "incognito/04",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "incognito/05",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "incognito/06",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "incognito/07",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "incognito/08",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "incognito/09",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "incognito/10",
+      "space": 0
+    }
+  ]
+}

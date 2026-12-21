@@ -1,0 +1,7 @@
+---
+// Старый адрес раздела: то же содержимое, что и на главной
+import Base from '../layouts/Base.astro';
+import Covers from '../components/Covers.astro';
+import { section } from '../lib/site';
+---
+<Base title="Graphic Design" active="graphic" canonical=""><Covers projects={await section('graphic')} /></Base>

@@ -1,0 +1,255 @@
+{
+  "title": "Other Projects",
+  "subtitle": "",
+  "section": "3d",
+  "order": 8,
+  "cover": "covers/other-cover",
+  "coverHover": "covers/other-hover",
+  "imageLabel": "render",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "## Props for Enixan\n\nCreated 3D porps from 2D concepts for Enixan company of their mobile game.",
+      "space": 12
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 8,
+      "images": [
+        {
+          "src": "other/01"
+        },
+        {
+          "src": "other/02"
+        },
+        {
+          "src": "other/03"
+        },
+        {
+          "src": "other/04"
+        },
+        {
+          "src": "other/05"
+        },
+        {
+          "src": "other/06"
+        },
+        {
+          "src": "other/07"
+        }
+      ],
+      "space": 64
+    },
+    {
+      "type": "text",
+      "text": "## UkraMarine\n\nOffice and warehouses in miniature for the UkraMarine client on the boss's birthday",
+      "space": 12
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 8,
+      "images": [
+        {
+          "src": "other/08"
+        },
+        {
+          "src": "other/09"
+        },
+        {
+          "src": "other/10"
+        },
+        {
+          "src": "other/11"
+        },
+        {
+          "src": "other/12"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "text",
+      "text": "3D render in Blender",
+      "space": 32
+    },
+    {
+      "type": "grid",
+      "columns": 4,
+      "gap": 8,
+      "images": [
+        {
+          "src": "other/13"
+        },
+        {
+          "src": "other/14"
+        },
+        {
+          "src": "other/15"
+        },
+        {
+          "src": "other/16"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "text",
+      "text": "Printed and assembled piece by piece",
+      "space": 64
+    },
+    {
+      "type": "text",
+      "text": "## Mobile Tower Defense\n\nI have designed the prototype of mobile game. Monsters and towers from 1 to 10 level where made in Blender and Substance Painter, then polished in Photoshop. Interface inspired by dark gothic style. Everything was scaled to real pixel dimensions in .webp format to optimize the game and exported to Android Stuido for the developer.",
+      "space": 25
+    },
+    {
+      "type": "columns",
+      "columns": [
+        {
+          "width": 37.0,
+          "blocks": [
+            {
+              "type": "image",
+              "src": "other/17",
+              "space": 40
+            }
+          ]
+        },
+        {
+          "width": 63.0,
+          "blocks": [
+            {
+              "type": "grid",
+              "columns": 2,
+              "gap": 0,
+              "images": [
+                {
+                  "src": "other/18"
+                },
+                {
+                  "src": "other/19"
+                },
+                {
+                  "src": "other/20"
+                }
+              ],
+              "space": 64
+            }
+          ]
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "text",
+      "text": "## Forging Visualization\n\nClient wished a 3D visualization of gates from photo. I recreate the draw to a height map and displace it on plane. This way I skipped long modelling procces.",
+      "space": 12
+    },
+    {
+      "type": "columns",
+      "columns": [
+        {
+          "width": 93.0,
+          "blocks": [
+            {
+              "type": "image",
+              "src": "other/21",
+              "space": 0
+            }
+          ]
+        },
+        {
+          "width": 107.0,
+          "blocks": [
+            {
+              "type": "grid",
+              "columns": 2,
+              "gap": 12,
+              "images": [
+                {
+                  "src": "other/22"
+                },
+                {
+                  "src": "other/23"
+                },
+                {
+                  "src": "other/24"
+                },
+                {
+                  "src": "other/25"
+                }
+              ],
+              "space": 0
+            }
+          ]
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 8,
+      "images": [
+        {
+          "src": "other/26"
+        },
+        {
+          "src": "other/27"
+        },
+        {
+          "src": "other/28"
+        },
+        {
+          "src": "other/29"
+        },
+        {
+          "src": "other/30"
+        }
+      ],
+      "space": 64
+    },
+    {
+      "type": "text",
+      "text": "## Paw Patrol bas-relief\n\nI change vector image from color to B&W height map, then displace it on plane in Blender. Then it will be printed and used for filling with gypsum",
+      "space": 12
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 0,
+      "images": [
+        {
+          "src": "other/31"
+        },
+        {
+          "src": "other/32"
+        },
+        {
+          "src": "other/33"
+        },
+        {
+          "src": "other/34"
+        },
+        {
+          "src": "other/35"
+        },
+        {
+          "src": "other/36"
+        },
+        {
+          "src": "other/37"
+        },
+        {
+          "src": "other/38"
+        },
+        {
+          "src": "other/39"
+        }
+      ],
+      "space": 64
+    }
+  ]
+}

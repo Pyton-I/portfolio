@@ -1,0 +1,110 @@
+{
+  "title": "Thyros Half-Tiefling",
+  "subtitle": "Blender, SbPainter, PBR, Rigs, Course «Nexttut»",
+  "section": "3d",
+  "order": 4,
+  "cover": "covers/thryos-half-tiefling-cover",
+  "coverHover": "covers/thryos-half-tiefling-hover",
+  "imageLabel": "render",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "I would like to demonstrate my current result of the [«Advanced Texture Character Creation» course by Nexttut.](https://www.udemy.com/course/advanced-texture-character-creation/?couponCode=ST6MT42324) The goal was to study the professional use of PBR texturing such as in AAA games. In addition, I strenghtened my Retopology and UV skills.\n\nThis isn't the final result but I have enough to demonstate!",
+      "space": 25
+    },
+    {
+      "type": "text",
+      "text": "## Render Result\n\nThe render was made in Blender and the texturing in Substance Painter.",
+      "space": 16
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 0,
+      "images": [
+        {
+          "src": "thryos-half-tiefling/01"
+        },
+        {
+          "src": "thryos-half-tiefling/02"
+        },
+        {
+          "src": "thryos-half-tiefling/03"
+        },
+        {
+          "src": "thryos-half-tiefling/04"
+        },
+        {
+          "src": "thryos-half-tiefling/05"
+        }
+      ],
+      "space": 32
+    },
+    {
+      "type": "text",
+      "text": "## Retopology Grid\n\nIt is a highly detailed mesh that contains 100k tris which is acceptable for main character to give the best result for animation and texturing.\n\nFor example the character Cratos in God of War has even higher count \\~80k poly.",
+      "space": 16
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 0,
+      "images": [
+        {
+          "src": "thryos-half-tiefling/06"
+        },
+        {
+          "src": "thryos-half-tiefling/07"
+        },
+        {
+          "src": "thryos-half-tiefling/08"
+        }
+      ],
+      "space": 32
+    },
+    {
+      "type": "text",
+      "text": "## UV, Texel Density and Textures\n\nUVs were made in combination with Blender and Maya, because Maya gives better face retopology result. I have made 3 materials: Body(4k), Accesories(2k) and Axe(1k). Each texture has slightly more than 12 px/cm TD. For such result I mirrored some UVs.",
+      "space": 25
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 0,
+      "images": [
+        {
+          "src": "thryos-half-tiefling/09"
+        },
+        {
+          "src": "thryos-half-tiefling/10"
+        },
+        {
+          "src": "thryos-half-tiefling/11"
+        }
+      ],
+      "space": 40
+    },
+    {
+      "type": "text",
+      "text": "## Rigs and Skinning\n\nDeveloped skill with rigging and skinning in Blender using new version of Rigify in Blender 4.1.",
+      "space": 16
+    },
+    {
+      "type": "grid",
+      "columns": 3,
+      "gap": 0,
+      "images": [
+        {
+          "src": "thryos-half-tiefling/12"
+        },
+        {
+          "src": "thryos-half-tiefling/13"
+        },
+        {
+          "src": "thryos-half-tiefling/14"
+        }
+      ],
+      "space": 32
+    }
+  ]
+}

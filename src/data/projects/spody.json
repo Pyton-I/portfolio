@@ -1,0 +1,156 @@
+{
+  "title": "Spody | Magazine",
+  "subtitle": "Course «IT-Step» Photoshop Illustrator InDesign",
+  "intro": "The first issue of Spody art magazine was released at the end of 2021. The main focus was on eye-catching illustrations to make a reader explore every single page. The journal aims to fuel inspiration and creativity through design styles, famous people, tips, illustrations and branding projects.",
+  "section": "graphic",
+  "order": 7,
+  "cover": "covers/spody-cover",
+  "coverHover": "covers/spody-hover",
+  "imageLabel": "image",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "spody/01",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "spody/02",
+      "space": 0
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 0,
+      "images": [
+        {
+          "src": "spody/03"
+        },
+        {
+          "src": "spody/04"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "spody/05",
+      "space": 0
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 0,
+      "images": [
+        {
+          "src": "spody/06"
+        },
+        {
+          "src": "spody/07"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "spody/08",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "spody/09",
+      "space": 0
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 0,
+      "images": [
+        {
+          "src": "spody/10"
+        },
+        {
+          "src": "spody/11"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "spody/12",
+      "space": 0
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 0,
+      "images": [
+        {
+          "src": "spody/13"
+        },
+        {
+          "src": "spody/14"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "spody/15",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "spody/16",
+      "space": 0
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 0,
+      "images": [
+        {
+          "src": "spody/17"
+        },
+        {
+          "src": "spody/18"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "spody/19",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "spody/20",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "spody/21",
+      "space": 0
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 0,
+      "images": [
+        {
+          "src": "spody/22"
+        },
+        {
+          "src": "spody/23"
+        }
+      ],
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "spody/24",
+      "space": 0
+    }
+  ]
+}

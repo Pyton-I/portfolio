@@ -1,0 +1,182 @@
+{
+  "title": "Dolci Verdi | Brand Guideline",
+  "subtitle": "Course «IT-Step» Photoshop Illustrator",
+  "intro": "Brand development for the Dolci Verdi company on the IT-Step Academy courses. Brand book describes the brand and a corporate identity. There concentrates the main idea of the brand and the basic principles of its use.",
+  "section": "graphic",
+  "order": 8,
+  "cover": "covers/dolci-verdi-brand-guideline-cover",
+  "coverHover": "covers/dolci-verdi-brand-guideline-hover",
+  "imageLabel": "image",
+  "blocks": [
+    {
+      "type": "text",
+      "text": "### Printed Version",
+      "space": 25
+    },
+    {
+      "type": "grid",
+      "columns": 2,
+      "gap": 8,
+      "images": [
+        {
+          "src": "dolci-verdi-brand-guideline/01"
+        },
+        {
+          "src": "dolci-verdi-brand-guideline/02"
+        },
+        {
+          "src": "dolci-verdi-brand-guideline/03"
+        },
+        {
+          "src": "dolci-verdi-brand-guideline/04"
+        }
+      ],
+      "space": 40
+    },
+    {
+      "type": "text",
+      "text": "### Introduction\n\nThe introduction contains content of the brand book and tells about the company.",
+      "space": 25
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/05",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/06",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/07",
+      "space": 40
+    },
+    {
+      "type": "text",
+      "text": "### Logotype\n\nThe logotype is one of the most important thing to identify company among others. This section describes the logotype meaning, its secure fields and a module grid to build it.",
+      "space": 25
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/08",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/09",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/10",
+      "space": 40
+    },
+    {
+      "type": "text",
+      "text": "### Color Palette & Typography\n\nColor palette is quite simple and consists of 2 colors which describes compony's prosperity, grow, environmental friendliness, persistence and stability. In addition, it has been developed the corporate font, which is used for brand identity.",
+      "space": 25
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/11",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/12",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/13",
+      "space": 40
+    },
+    {
+      "type": "text",
+      "text": "### Pattern\n\nA pattern is also useful for brand style. This one consists of an leaf element.",
+      "space": 25
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/14",
+      "space": 40
+    },
+    {
+      "type": "text",
+      "text": "### Documentation\n\nDocumentation is essential for workflow and business communication.",
+      "space": 25
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/15",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/16",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/17",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/18",
+      "space": 40
+    },
+    {
+      "type": "text",
+      "text": "### Brand style and products",
+      "space": 25
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/19",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/20",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/21",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/22",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/23",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/24",
+      "space": 40
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/25",
+      "space": 40
+    },
+    {
+      "type": "text",
+      "text": "### Mobile application\n\nThe app has been developed for online shopping",
+      "space": 25
+    },
+    {
+      "type": "image",
+      "src": "dolci-verdi-brand-guideline/26",
+      "space": 40
+    }
+  ]
+}

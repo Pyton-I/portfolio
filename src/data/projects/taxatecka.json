@@ -1,0 +1,36 @@
+{
+  "title": "«ТаксаТека» Board Game",
+  "subtitle": "Crafted with Fartful Thinking",
+  "section": "graphic",
+  "order": 1,
+  "cover": "covers/taxatecka-cover",
+  "coverHover": "covers/taxatecka-hover",
+  "imageLabel": "image",
+  "blocks": [
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "Order Now",
+          "url": "https://strateg.ua/ua/nastilna-gra-strateg-taksateka-30941"
+        }
+      ],
+      "space": 16
+    },
+    {
+      "type": "image",
+      "src": "taxatecka/01",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "taxatecka/02",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "taxatecka/03",
+      "space": 40
+    }
+  ]
+}

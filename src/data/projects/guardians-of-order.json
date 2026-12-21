@@ -1,0 +1,46 @@
+{
+  "title": "Guardians of Order",
+  "subtitle": "Odesa State University of Internal Affairs",
+  "section": "graphic",
+  "order": 3,
+  "cover": "covers/guardians-of-order-cover",
+  "coverHover": "covers/guardians-of-order-hover",
+  "imageLabel": "image",
+  "blocks": [
+    {
+      "type": "image",
+      "src": "guardians-of-order/01",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "guardians-of-order/02",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "guardians-of-order/03",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "guardians-of-order/04",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "guardians-of-order/05",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "guardians-of-order/06",
+      "space": 0
+    },
+    {
+      "type": "image",
+      "src": "guardians-of-order/07",
+      "space": 0
+    }
+  ]
+}
