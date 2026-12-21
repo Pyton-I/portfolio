@@ -18,15 +18,32 @@
       "space": 25
     },
     {
-      "type": "grid",
-      "columns": 2,
+      "type": "columns",
       "gap": 0,
-      "images": [
+      "columns": [
         {
-          "src": "elf-archer/01"
+          "width": 1,
+          "blocks": [
+            {
+              "type": "model",
+              "src": "models/elf-archer.glb",
+              "shader": "cel",
+              "poster": "models/elf-archer.webp",
+              "ratio": 0.75,
+              "background": "linear-gradient(#30304b, #31314d 25%, #555875 55%, #595d80)",
+              "space": 0
+            }
+          ]
         },
         {
-          "src": "elf-archer/02"
+          "width": 1.0844,
+          "blocks": [
+            {
+              "type": "image",
+              "src": "elf-archer/02",
+              "space": 0
+            }
+          ]
         }
       ],
       "space": 0

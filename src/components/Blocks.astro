@@ -71,8 +71,8 @@ const full = 1400 * share;
   }
   if (b.type === 'model' && b.shader === 'cel') return (
     <figure class="block" style={pad}>
-      <div class="cel" data-src={url(b.src)} data-alt={b.alt ?? `${project.title}, 3D model`}>
-        {b.poster && <img src={url(b.poster)} width="1080" height="1080" alt={b.alt ?? `${project.title}, 3D model`} loading="lazy" decoding="async" />}
+      <div class="cel" style={{ aspectRatio: b.ratio, background: b.background }} data-src={url(b.src)} data-alt={b.alt ?? `${project.title}, 3D model`}>
+        {b.poster && <img src={url(b.poster)} width="1080" height={Math.round(1080 / b.ratio)} alt={b.alt ?? `${project.title}, 3D model`} loading="lazy" decoding="async" />}
       </div>
       {b.caption && <figcaption>{b.caption}</figcaption>}
     </figure>

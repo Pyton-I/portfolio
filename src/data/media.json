@@ -1464,18 +1464,6 @@
    ]
   ]
  },
- "elf-archer/01": {
-  "hash": "5e4c0896f5bb4a72",
-  "width": 1080,
-  "height": 1440,
-  "animated": true,
-  "files": [
-   [
-    1080,
-    "media/elf-archer/01.gif"
-   ]
-  ]
- },
  "elf-archer/02": {
   "hash": "436e80ff45264bdf",
   "width": 1041,
