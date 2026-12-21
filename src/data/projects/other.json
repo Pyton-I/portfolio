@@ -9,7 +9,7 @@
   "blocks": [
     {
       "type": "text",
-      "text": "## Props for Enixan\n\nCreated 3D porps from 2D concepts for Enixan company of their mobile game.",
+      "text": "## Props for Enixan\n\nCreated 3D props from 2D concepts for Enixan company of their mobile game.",
       "space": 12
     },
     {
@@ -101,7 +101,7 @@
     },
     {
       "type": "text",
-      "text": "## Mobile Tower Defense\n\nI have designed the prototype of mobile game. Monsters and towers from 1 to 10 level where made in Blender and Substance Painter, then polished in Photoshop. Interface inspired by dark gothic style. Everything was scaled to real pixel dimensions in .webp format to optimize the game and exported to Android Stuido for the developer.",
+      "text": "## Mobile Tower Defense\n\nI have designed the prototype of mobile game. Monsters and towers from 1 to 10 level were made in Blender and Substance Painter, then polished in Photoshop. Interface inspired by dark gothic style. Everything was scaled to real pixel dimensions in .webp format to optimize the game and exported to Android Studio for the developer.",
       "space": 25
     },
     {
@@ -144,7 +144,7 @@
     },
     {
       "type": "text",
-      "text": "## Forging Visualization\n\nClient wished a 3D visualization of gates from photo. I recreate the draw to a height map and displace it on plane. This way I skipped long modelling procces.",
+      "text": "## Forging Visualization\n\nClient wished a 3D visualization of gates from photo. I recreate the draw to a height map and displace it on plane. This way I skipped long modelling process.",
       "space": 12
     },
     {

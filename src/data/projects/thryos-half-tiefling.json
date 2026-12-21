@@ -9,7 +9,7 @@
   "blocks": [
     {
       "type": "text",
-      "text": "I would like to demonstrate my current result of the [«Advanced Texture Character Creation» course by Nexttut.](https://www.udemy.com/course/advanced-texture-character-creation/?couponCode=ST6MT42324) The goal was to study the professional use of PBR texturing such as in AAA games. In addition, I strenghtened my Retopology and UV skills.\n\nThis isn't the final result but I have enough to demonstate!",
+      "text": "I would like to demonstrate my current result of the [«Advanced Texture Character Creation» course by Nexttut.](https://www.udemy.com/course/advanced-texture-character-creation/?couponCode=ST6MT42324) The goal was to study the professional use of PBR texturing such as in AAA games. In addition, I strengthened my Retopology and UV skills.\n\nThis isn't the final result but I have enough to demonstrate!",
       "space": 25
     },
     {
@@ -42,7 +42,7 @@
     },
     {
       "type": "text",
-      "text": "## Retopology Grid\n\nIt is a highly detailed mesh that contains 100k tris which is acceptable for main character to give the best result for animation and texturing.\n\nFor example the character Cratos in God of War has even higher count \\~80k poly.",
+      "text": "## Retopology Grid\n\nIt is a highly detailed mesh that contains 100k tris which is acceptable for main character to give the best result for animation and texturing.\n\nFor example the character Kratos in God of War has even higher count \\~80k poly.",
       "space": 16
     },
     {
@@ -64,7 +64,7 @@
     },
     {
       "type": "text",
-      "text": "## UV, Texel Density and Textures\n\nUVs were made in combination with Blender and Maya, because Maya gives better face retopology result. I have made 3 materials: Body(4k), Accesories(2k) and Axe(1k). Each texture has slightly more than 12 px/cm TD. For such result I mirrored some UVs.",
+      "text": "## UV, Texel Density and Textures\n\nUVs were made in combination with Blender and Maya, because Maya gives better face retopology result. I have made 3 materials: Body(4k), Accessories(2k) and Axe(1k). Each texture has slightly more than 12 px/cm TD. For such result I mirrored some UVs.",
       "space": 25
     },
     {
