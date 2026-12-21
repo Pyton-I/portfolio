@@ -28,7 +28,7 @@ const full = 1400 * share;
   if (b.type === 'columns') {
     const sum = b.columns.reduce((s, c) => s + c.width, 0);
     return (
-      <div class="block columns" style={pad}>
+      <div class="block columns" style={`--gap:${b.gap}px;${pad}`}>
         {b.columns.map((c) => <div style={`flex-grow:${c.width}`}><Astro.self project={project} blocks={c.blocks} share={share * c.width / sum} /></div>)}
       </div>
     );
@@ -69,6 +69,14 @@ const full = 1400 * share;
       </figure>
     );
   }
+  if (b.type === 'model' && b.shader === 'cel') return (
+    <figure class="block" style={pad}>
+      <div class="cel" data-src={url(b.src)} data-alt={b.alt ?? `${project.title}, 3D model`}>
+        {b.poster && <img src={url(b.poster)} width="1080" height="1080" alt={b.alt ?? `${project.title}, 3D model`} loading="lazy" decoding="async" />}
+      </div>
+      {b.caption && <figcaption>{b.caption}</figcaption>}
+    </figure>
+  );
   if (b.type === 'model') return (
     <figure class="block model" style={pad}>
       <model-viewer src={url(b.src)} poster={b.poster ? big(b.poster) : undefined} alt={b.alt ?? `${project.title}, 3D model`}
@@ -79,4 +87,5 @@ const full = 1400 * share;
 })}
 <script>
   if (document.querySelector('model-viewer')) import('@google/model-viewer');
+  if (document.querySelector('.cel')) import('../scripts/cel');
 </script>

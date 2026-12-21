@@ -11,13 +11,13 @@ const simple = [
   z.object({ type: z.literal('grid'), columns: z.number().int().min(1).max(8).default(2), gap: z.number().default(8), images: z.array(image), space }),
   z.object({ type: z.literal('text'), text: z.string(), space }), // Markdown
   z.object({ type: z.literal('video'), src: z.string(), autoplay: z.boolean().default(false), caption: z.string().optional(), space }),
-  z.object({ type: z.literal('model'), src: z.string(), alt: z.string().optional(), poster: z.string().optional(), caption: z.string().optional(), space }),
+  z.object({ type: z.literal('model'), src: z.string(), shader: z.enum(['cel']).optional(), alt: z.string().optional(), poster: z.string().optional(), caption: z.string().optional(), space }),
   z.object({ type: z.literal('links'), items: z.array(z.object({ label: z.string(), url: z.url().optional(), icon: z.enum(['etsy', 'artstation', 'behance', 'linkedin']).optional() })), space }),
 ] as const;
 const block = z.discriminatedUnion('type', [
   ...simple,
   // колонки рядом; width - доля ширины
-  z.object({ type: z.literal('columns'), columns: z.array(z.object({ width: z.number().default(1), blocks: z.array(z.discriminatedUnion('type', simple)) })), space }),
+  z.object({ type: z.literal('columns'), gap: z.number().default(8), columns: z.array(z.object({ width: z.number().default(1), blocks: z.array(z.discriminatedUnion('type', simple)) })), space }),
 ]);
 
 const projects = defineCollection({

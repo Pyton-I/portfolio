@@ -34,15 +34,30 @@
       "space": 16
     },
     {
-      "type": "grid",
-      "columns": 2,
+      "type": "columns",
       "gap": 0,
-      "images": [
+      "columns": [
         {
-          "src": "cowboy/01"
+          "width": 1,
+          "blocks": [
+            {
+              "type": "model",
+              "src": "models/cowboy.glb",
+              "shader": "cel",
+              "poster": "models/cowboy.webp",
+              "space": 0
+            }
+          ]
         },
         {
-          "src": "cowboy/02"
+          "width": 1.0248,
+          "blocks": [
+            {
+              "type": "image",
+              "src": "cowboy/02",
+              "space": 0
+            }
+          ]
         }
       ],
       "space": 0

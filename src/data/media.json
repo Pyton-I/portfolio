@@ -665,18 +665,6 @@
    ]
   ]
  },
- "cowboy/01": {
-  "hash": "295666bb2462666e",
-  "width": 1080,
-  "height": 1080,
-  "animated": true,
-  "files": [
-   [
-    1080,
-    "media/cowboy/01.gif"
-   ]
-  ]
- },
  "cowboy/02": {
   "hash": "33dc96bd035d7092",
   "width": 1280,
