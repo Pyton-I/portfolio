@@ -3,6 +3,10 @@
   "subtitle": "Product Design. Rebranding, Character creation",
   "section": "graphic",
   "order": 2,
+  "alsoIn": {
+    "section": "3d",
+    "order": 1
+  },
   "cover": "covers/udo-clay-2d-cover",
   "coverHover": "covers/udo-clay-2d-hover",
   "imageLabel": "image",

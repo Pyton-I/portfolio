@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import { SITE, url } from '../lib/site';
-interface Props { title?: string; description?: string; image?: string; active?: 'graphic' | '3d' | 'contact'; canonical?: string; noindex?: boolean }
+type Tab = 'graphic' | '3d' | 'contact';
+interface Props { title?: string; description?: string; image?: string; active?: Tab | Tab[]; canonical?: string; noindex?: boolean }
 const { title, description = SITE.description, image = 'media/covers/taxatecka-cover-og.jpg', active, canonical, noindex } = Astro.props;
 const full = title ? `${SITE.title} - ${title}` : SITE.title;
 const abs = (p: string) => new URL(url(p), Astro.site).href;
@@ -43,7 +44,7 @@ const nav = [
         <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
         <div class="menu" id="menu">
           <nav aria-label="Main">
-            {nav.map((n) => <a href={url(n.to)} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>)}
+            {nav.map((n) => <a href={url(n.to)} aria-current={[active].flat().includes(n.key) ? 'page' : undefined}>{n.label}</a>)}
           </nav>
           <p class="social">
             {SITE.social.map((s) => (

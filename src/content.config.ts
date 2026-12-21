@@ -29,6 +29,7 @@ const projects = defineCollection({
     description: z.string().optional(), // для поисковиков и соцсетей
     section: z.enum(['graphic', '3d']),
     order: z.number(),
+    alsoIn: z.object({ section: z.enum(['graphic', '3d']), order: z.number() }).optional(), // та же страница ещё и во втором разделе
     draft: z.boolean().default(false), // true: обложка видна, страницы ещё нет
     cover: z.string(),
     coverHover: z.string().optional(),

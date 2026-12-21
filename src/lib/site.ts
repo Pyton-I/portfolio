@@ -1,4 +1,4 @@
-import { getCollection } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import raw from '../data/media.json';
 
 export const SITE = {
@@ -26,5 +26,6 @@ export function media(id: string): Media {
 }
 
 export async function section(name: 'graphic' | '3d') {
-  return (await getCollection('projects', (p) => p.data.section === name)).sort((a, b) => a.data.order - b.data.order);
+  const order = (p: CollectionEntry<'projects'>) => [p.data, p.data.alsoIn].find((s) => s?.section === name)?.order;
+  return (await getCollection('projects', (p) => order(p) !== undefined)).sort((a, b) => order(a)! - order(b)!);
 }

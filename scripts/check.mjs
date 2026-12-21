@@ -19,7 +19,9 @@ const check = (page, ref) => {
   if (!fs.existsSync(p) || !fs.statSync(p).isFile()) errors.push(`${page}: битая ссылка ${ref}`);
   else used.add(path.normalize(p));
 };
-const pages = files.filter((f) => f.endsWith('.html'));
+const all = files.filter((f) => f.endsWith('.html')), moved = all.filter((f) => /http-equiv="refresh"/.test(fs.readFileSync(f, 'utf8')));
+const pages = all.filter((f) => !moved.includes(f));
+for (const f of moved) check(f, fs.readFileSync(f, 'utf8').match(/url=([^"]+)"/)[1]); // перенаправления со старых адресов
 for (const f of pages) {
   const h = fs.readFileSync(f, 'utf8');
   for (const m of h.matchAll(/\s(?:href|src|poster)="([^"]*)"/g)) check(f, m[1]);
