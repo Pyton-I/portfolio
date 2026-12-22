@@ -5,8 +5,8 @@ export type Line = [when: string | number, text: string, mood: string, jump?: tr
 export const LINES: Record<string, Line[]> = {
   'taxatecka': [
     ['start', 'Shh. Very long dogs ahead.', 'serious'],
-    [30, 'One dog farts in space. Science!', 'wow', true],
-    [70, 'A disco dog. A vampire dog. I want both.', 'happy'],
+    [35, 'One dog farts in space. Science!', 'wow', true],
+    [75, 'A disco dog. A vampire dog. I want both.', 'happy'],
     [100, "That smell wasn't me. I'm only clay.", 'neutral'],
   ],
   'udo-clay': [
@@ -20,20 +20,20 @@ export const LINES: Record<string, Line[]> = {
   ],
   'guardians-of-order': [
     ['start', 'Made for students and recruits, to teach teamwork.', 'serious'],
-    [45, 'Six units, one team. Nobody plays alone.', 'calm'],
-    [75, 'Everyone wins together. I like that rule.', 'happy'],
+    [50, 'Six units, one team. Nobody plays alone.', 'calm'],
+    [81, 'Everyone wins together. I like that rule.', 'happy'],
     [100, 'Big respect to everyone who keeps people safe.', 'calm'],
   ],
   'incognito': [
     ['start', 'Shh. One of us is a Hacker.', 'serious'],
     [30, 'Trust only yourself. And me, of course.', 'serious happy'],
-    [65, 'The font had no Cyrillic. So Anton added it.', 'happy'],
+    [67, 'The font had no Cyrillic. So Anton added it.', 'happy'],
     [100, "I'd be a terrible spy. Look at these ears.", 'neutral'],
   ],
   'cossacks': [
     ['start', "Horses, castles, big mustaches. I'm ready.", 'happy'],
-    [40, "Trade or fight? I'd trade. I'm soft.", 'serious'],
-    [75, "Twelve kinds of troops. I'll guard the windmill.", 'scared', true],
+    [44, "Trade or fight? I'd trade. I'm soft.", 'serious'],
+    [78, "Twelve kinds of troops. I'll guard the windmill.", 'scared', true],
     [100, 'The whole map is hexagons. Bees would love it.', 'calm'],
   ],
   'tarot': [
@@ -46,7 +46,7 @@ export const LINES: Record<string, Line[]> = {
     ['start', 'The very first issue, from 2021. Be gentle.', 'happy'],
     [25, 'Every page here wants to be the cover.', 'calm'],
     [50, 'A magazine never needs charging. Smart.', 'serious'],
-    [73, 'An article about mascots! Finally, real news.', 'wow', true],
+    [74, 'An article about mascots! Finally, real news.', 'wow', true],
     [100, 'The end. Now I want issue two.', 'happy'],
   ],
   'dolci-verdi-brand-guideline': [
@@ -86,14 +86,14 @@ export const LINES: Record<string, Line[]> = {
   ],
   'elf-archer': [
     ['start', 'Finally, someone else with proper ears.', 'happy'],
-    [35, "The picture's link got lost. The elf didn't.", 'calm'],
-    [80, 'It began as just a face. Then legs happened.', 'wow', true],
+    [48, "The picture's link got lost. The elf didn't.", 'calm'],
+    [88, 'It began as just a face. Then legs happened.', 'wow', true],
     [100, 'He never smiles. I checked every side.', 'neutral'],
   ],
   'cowboy': [
     ['start', "Howdy! My ears won't fit that hat.", 'happy'],
-    [35, "Don't point that at me. I'm squishy.", 'scared', true],
-    [65, 'Ekaterina drew him. Anton gave him a back.', 'calm'],
+    [48, "Don't point that at me. I'm squishy.", 'scared', true],
+    [76, 'Ekaterina drew him. Anton gave him a back.', 'calm'],
     [100, 'This page is big enough for both of us.', 'serious'],
   ],
   'ecto-1-ghostbusters': [
