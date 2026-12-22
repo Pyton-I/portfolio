@@ -30,8 +30,33 @@ footer { padding: 60px 5%; text-align: center; color: var(--nav); line-height: 1
 footer span { margin-right: 10px; }
 footer a:hover { color: var(--light); }
 
-/* обложки; --udo: рост помощника, под него оставлено место над каждым рядом */
-.covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--udo) + 6px) 2%; max-width: calc(100vw - 24px); margin: 0 auto; padding: calc(var(--udo) - 20px) 0 32px; }
+/* обложки: до 700px сетка, шире - лента с прокруткой вбок. --udo: рост помощника, под него оставлено место над каждым рядом */
+.strip { --top: calc(var(--udo) - 20px); position: relative; }
+.strip button { display: none; }
+.covers { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--udo) + 6px) 2%; padding: var(--top) 0 32px; }
+/* --full: сколько карточек видно целиком, от следующей виден край */
+@media (min-width: 701px) {
+  main:has(.covers) { max-width: none; padding: 0; }
+  main:has(.covers) + footer { display: none; } /* лента помещается на экран, наверх возвращаться незачем */
+  .strip { --full: 3; --gap: 24px; --side: 24px; --w: calc((100cqw - var(--side) - var(--full) * var(--gap)) / (var(--full) + .3)); --peek: calc((100cqw - var(--full) * var(--w) - (var(--full) - 1) * var(--gap)) / 2); container-type: inline-size; }
+  .covers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: var(--w); justify-content: start; gap: var(--gap); padding: var(--top) var(--side) 32px; overflow: auto hidden; overscroll-behavior-x: contain; scroll-padding: 0 var(--peek); scrollbar-width: thin; }
+  .ready .covers { scrollbar-width: none; cursor: grab; }
+  .covers.drag, .covers.drag * { cursor: grabbing; user-select: none; }
+  @media (hover: none) { .covers { scroll-snap-type: x proximity; } .cover { scroll-snap-align: start; } }
+  /* размытые тёмные края, пока в ту сторону есть что листать */
+  .strip::before, .strip::after { content: ''; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 6.5%; min-width: 48px; background: linear-gradient(to right, var(--bg), transparent); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask: linear-gradient(to right, #000 25%, transparent); mask: linear-gradient(to right, #000 25%, transparent); pointer-events: none; transition: opacity .25s; }
+  .strip::after { inset: 0 0 0 auto; transform: scaleX(-1); }
+  .strip:not(.ready)::before, .strip:not(.ready)::after, .strip:has(.prev:disabled)::before, .strip:has(.next:disabled)::after { opacity: 0; }
+  .strip button { display: block; position: absolute; z-index: 2; top: calc(var(--top) + var(--w) * .375 - 26px); left: 16px; width: 52px; height: 52px; padding: 0; border: 1px solid rgb(255 255 255 / .18); border-radius: 50%; background: rgb(30 31 33 / .85); cursor: pointer; transition: opacity .25s, background-color .2s; }
+  .strip .next { left: auto; right: 16px; }
+  .strip button:hover { background: #3a3b3e; }
+  /* гаснет сразу, исчезает через секунду: иначе лишний быстрый клик откроет карточку под стрелкой */
+  .strip button:disabled { opacity: 0; visibility: hidden; cursor: default; transition: opacity .25s, visibility 0s 1s !important; }
+  .strip button::after { content: ''; position: absolute; left: 21px; top: 18px; width: 13px; height: 13px; border: solid var(--light); border-width: 0 0 2px 2px; transform: rotate(45deg); }
+  .strip .next::after { left: 15px; transform: rotate(-135deg); }
+  @media (min-width: 1900px) { .strip { --full: 4; } }
+  @media (min-width: 2500px) { .strip { --full: 5; } }
+}
 .cover { display: block; text-align: center; }
 .cover-image { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: #212224; }
 .cover-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -120,20 +145,9 @@ a[data-zoom] { cursor: zoom-in; }
 
 @media (max-width: 932px) {
   main { padding: 0 5%; }
-  .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  .strip { --full: 2; --gap: 16px; }
   .cover h2 { font-size: 18px; line-height: 21px; }
   .cover p { line-height: 20px; }
-  .site-header { padding: 40px 5%; }
-  .logo { font-size: 36px; }
-  .burger { position: absolute; z-index: 3; top: 50%; right: calc(5% - 10px); display: grid; align-content: center; gap: 4px; width: 44px; height: 44px; margin-top: -22px; padding: 0 10px; border: 0; background: none; cursor: pointer; }
-  .burger i { height: 2px; background: var(--light); }
-  .menu { display: none; }
-  .menu-open { overflow: hidden; }
-  .menu-open .menu { position: fixed; inset: 0; z-index: 2; display: grid; align-content: center; background: var(--panel); }
-  .menu-open .burger { position: fixed; top: 40px; }
-  nav { flex-direction: column; gap: 30px; padding: 0; font-size: 22px; }
-  .social { gap: 20px; padding-top: 40px; }
-  .social a { width: 42px; height: 42px; }
   .masthead { height: 80vh; height: 80svh; }
   .masthead-title { margin-bottom: 18px; font-size: 34px; line-height: 34px; }
   .masthead > div { font-size: 18px; line-height: 22px; }
@@ -145,6 +159,20 @@ a[data-zoom] { cursor: zoom-in; }
   .text h2 { font-size: 26px; line-height: 30px; }
   .text h3 { font-size: 21px; line-height: 25px; }
   footer { padding-block: 28px; font-size: 14px; }
+}
+/* бургер появляется там же, где лента обложек сменяется сеткой (та же граница в Base.astro) */
+@media (max-width: 700px) {
+  .site-header { padding: 40px 5%; }
+  .logo { font-size: 36px; }
+  .burger { position: absolute; z-index: 3; top: 50%; right: calc(5% - 10px); display: grid; align-content: center; gap: 4px; width: 44px; height: 44px; margin-top: -22px; padding: 0 10px; border: 0; background: none; cursor: pointer; }
+  .burger i { height: 2px; background: var(--light); }
+  .menu { display: none; }
+  .menu-open { overflow: hidden; }
+  .menu-open .menu { position: fixed; inset: 0; z-index: 2; display: grid; align-content: center; background: var(--panel); }
+  .menu-open .burger { position: fixed; top: 40px; }
+  nav { flex-direction: column; gap: 30px; padding: 0; font-size: 22px; }
+  .social { gap: 20px; padding-top: 40px; }
+  .social a { width: 42px; height: 42px; }
 }
 @media (max-width: 600px) {
   .row, .columns { flex-direction: column; }

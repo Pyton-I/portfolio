@@ -4,20 +4,83 @@ import Picture from './Picture.astro';
 import { url } from '../lib/site';
 interface Props { projects: CollectionEntry<'projects'>[] }
 const { projects } = Astro.props;
-const sizes = '(max-width: 540px) 92vw, (max-width: 932px) 45vw, 450px';
+const sizes = '(max-width: 540px) 92vw, (max-width: 700px) 45vw, (max-width: 932px) 42vw, 30vw';
 ---
-<div class="covers">
-  {projects.map(({ id, data: p }, i) => {
-    const Tag = p.draft ? 'div' : 'a';
-    return (
-      <Tag class="cover" href={p.draft ? undefined : url(`${id}/`)}>
-        <div class="cover-image">
-          <Picture id={p.cover} alt={p.title} sizes={sizes} eager={i < 3} />
-          {p.coverHover && <Picture id={p.coverHover} alt="" sizes={sizes} class="hover" />}
-        </div>
-        <h2>{p.title}</h2>
-        {p.subtitle && <p>{p.subtitle}</p>}
-      </Tag>
-    );
-  })}
+<div class="strip">
+  <div class="covers">
+    {projects.map(({ id, data: p }, i) => {
+      const Tag = p.draft ? 'div' : 'a';
+      return (
+        <Tag class="cover" href={p.draft ? undefined : url(`${id}/`)}>
+          <div class="cover-image">
+            <Picture id={p.cover} alt={p.title} sizes={sizes} eager={i < 4} />
+            {p.coverHover && <Picture id={p.coverHover} alt="" sizes={sizes} class="hover" />}
+          </div>
+          <h2>{p.title}</h2>
+          {p.subtitle && <p>{p.subtitle}</p>}
+        </Tag>
+      );
+    })}
+  </div>
+  <button class="prev" aria-label="Previous projects" disabled></button>
+  <button class="next" aria-label="More projects" disabled></button>
 </div>
+<script>
+  // Лента обложек; на узком экране это обычная сетка (global.css), и листать нечего. Свайп, трекпад и клавиатура работают сами, здесь стрелки и перетаскивание мышью.
+  const strip = document.querySelector<HTMLElement>('.strip')!, box = strip.querySelector<HTMLElement>('.covers')!;
+  const [prev, next] = strip.querySelectorAll('button'), cards = [...box.querySelectorAll<HTMLElement>('.cover')];
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const max = () => box.scrollWidth - box.clientWidth;
+  // прокрутка, при которой карточка первая слева, а соседние выглядывают поровну с двух сторон (--peek в global.css)
+  const left = (i: number) => Math.max(0, Math.min(max(), cards[i].offsetLeft - parseFloat(getComputedStyle(box).scrollPaddingLeft)));
+  const near = (x: number) => cards.reduce((a, _, i) => Math.abs(left(i) - x) < Math.abs(left(a) - x) ? i : a, 0);
+  let goal: number | undefined, idle = 0; // куда едет лента: быстрые клики по стрелке складываются
+  const to = (i: number) => { goal = left(Math.max(0, Math.min(cards.length - 1, i))); box.scrollTo({ left: goal, behavior }); };
+  const turn = (d: number) => to(near(goal ?? box.scrollLeft) + d * Math.max(1, Math.floor(box.clientWidth / cards[0].offsetWidth)));
+  prev.addEventListener('click', () => turn(-1));
+  next.addEventListener('click', () => turn(1));
+
+  const ends = () => { prev.disabled = box.scrollLeft < 4; next.disabled = box.scrollLeft > max() - 4; };
+  box.addEventListener('scroll', () => { ends(); clearTimeout(idle); idle = window.setTimeout(() => { goal = undefined; }, 150); }, { passive: true });
+  new ResizeObserver(ends).observe(box);
+  strip.classList.add('ready');
+
+  // Возврат («Назад», обновление, меню из проекта): лента там же, где её оставили. Место хранится в карточках, а не в px: ширина могла измениться.
+  const KEY = `strip:${location.pathname}`, step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  addEventListener('pagehide', () => { try { sessionStorage.setItem(KEY, String(box.scrollLeft / step())); } catch { /* хранилище закрыто */ } });
+  const type = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+  const from = type !== 'navigate' ? -1 : cards.findIndex((c) => c instanceof HTMLAnchorElement && c.href === document.referrer.split(/[?#]/)[0]);
+  if (max() > 0 && (from >= 0 || type !== 'navigate')) {
+    try { box.scrollLeft = Number(sessionStorage.getItem(KEY)) * step(); } catch { /* хранилище закрыто */ }
+    // проект открыли не из ленты, и его карточки не видно: показать её
+    if (from >= 0) { const r = cards[from].getBoundingClientRect(); if (r.right < 0 || r.left > box.clientWidth) box.scrollLeft = left(Math.max(0, from - 1)); }
+  }
+
+  let start: { x: number; at: number } | undefined, dragged = false, speed = 0, lastX = 0, lastT = 0;
+  box.addEventListener('dragstart', (e) => { if (start) e.preventDefault(); });
+  box.addEventListener('pointerdown', (e) => {
+    dragged = false;
+    if (e.pointerType === 'mouse' && e.button === 0 && max() > 0) { start = { x: e.clientX, at: box.scrollLeft }; speed = 0; lastX = e.clientX; lastT = e.timeStamp; }
+  });
+  box.addEventListener('pointermove', (e) => {
+    if (!start) return;
+    if (!dragged) {
+      if (Math.abs(e.clientX - start.x) < 6) return;
+      dragged = true; goal = undefined; box.setPointerCapture(e.pointerId); box.classList.add('drag');
+    }
+    const dt = e.timeStamp - lastT;
+    if (dt > 0) { speed = speed * .5 + (lastX - e.clientX) / dt * .5; lastX = e.clientX; lastT = e.timeStamp; }
+    box.scrollTo({ left: start.at + start.x - e.clientX, behavior: 'instant' });
+  });
+  const drop = (e: PointerEvent) => {
+    if (start && dragged) {
+      const way = e.timeStamp - lastT < 80 ? speed * 220 : 0, was = near(start.at); // бросок докатывает ленту
+      const i = near(box.scrollLeft + way), d = box.scrollLeft - start.at;
+      to(i === was && Math.abs(d) > 60 ? was + Math.sign(d) : i);
+    }
+    start = undefined; box.classList.remove('drag');
+  };
+  box.addEventListener('pointerup', drop);
+  box.addEventListener('pointercancel', drop);
+  box.addEventListener('click', (e) => { if (dragged && e.detail) { e.preventDefault(); e.stopPropagation(); } }, true); // протянули, а не нажали
+</script>

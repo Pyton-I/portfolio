@@ -64,7 +64,7 @@ const nav = [
       };
       burger.addEventListener('click', () => toggle(burger.getAttribute('aria-expanded') !== 'true'));
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
-      matchMedia('(min-width: 933px)').addEventListener('change', () => toggle(false));
+      matchMedia('(min-width: 701px)').addEventListener('change', () => toggle(false));
       // помощник UDO: только на обложках и в проектах, грузится после страницы
       if (document.querySelector('.covers, [data-project]')) addEventListener('load', () => { import('../scripts/udo-guide').catch(() => {}); });
       else try { sessionStorage.removeItem('udo'); } catch { /* хранилище закрыто */ }

@@ -30,8 +30,14 @@ async function start() {
     .catch((e) => { layer.remove(); throw e; });
 
   let at = 0, hover = 0, sayT = 0, seen = -1, next = -1, nextT = 0, said = -PAUSE, landed = false;
-  // точка, где стоит персонаж: верх карточки или правый нижний угол
-  const top = (i: number) => { const r = tops[i].getBoundingClientRect(); return [r.left + r.width / 2, r.top + 3]; };
+  // точка, где стоит персонаж: верх карточки или правый нижний угол; у карточки на краю ленты - её видимая часть
+  const fit = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+  const top = (i: number) => {
+    const r = tops[i].getBoundingClientRect(), m = u.size * .55, foot = u.size * .2;
+    return [fit(fit(r.left + r.width / 2, m, layer.clientWidth - m), r.left + foot, r.right - foot), r.top + 3];
+  };
+  const middle = (i: number) => { const r = tops[i].getBoundingClientRect(); return r.left + r.width / 2; };
+  const inside = (i: number) => middle(i) > 0 && middle(i) < layer.clientWidth;
   const spot = () => title ? [layer.clientWidth - Math.max(64, u.size * .75), innerHeight - 22] : top(at);
   const talk = (t: string, ms: number) => { say.textContent = t; say.style.opacity = '1'; clearTimeout(sayT); sayT = window.setTimeout(hush, ms); };
   const hush = () => { say.style.opacity = '0'; };
@@ -45,7 +51,7 @@ async function start() {
   // На обложках место - карточка открытого проекта, а если её не видно, первая видимая.
   const arrive = (f?: From, land?: () => void) => {
     if (!title) {
-      const seenCard = (i: number) => { const y = top(i)[1]; return y > u.size * .5 && y < innerHeight; };
+      const seenCard = (i: number) => { const y = top(i)[1]; return y > u.size * .5 && y < innerHeight && inside(i); };
       const same = cards.findIndex((c, i) => c.pathname === f?.path && seenCard(i));
       at = Math.max(0, same < 0 ? cards.findIndex((_, i) => seenCard(i)) : same);
     }
@@ -55,9 +61,14 @@ async function start() {
   const heads = [...document.querySelectorAll<HTMLElement>('main h2, main h3')];
   const reached = ([when]: (typeof lines)[number]) => {
     if (when === 'start') return true;
-    if (typeof when === 'string') return (heads.find((h) => h.textContent!.trim() === when)?.getBoundingClientRect().top ?? Infinity) < innerHeight * .85;
-    const way = root.scrollHeight - innerHeight;
-    return way > 0 && scrollY / way * 100 >= when - .5;
+    const way = root.scrollHeight - innerHeight, y = Math.max(0, scrollY);
+    if (typeof when === 'number') return way > 0 && y / way * 100 >= when - .5;
+    const h = heads.find((h) => h.textContent!.trim() === when);
+    if (!h) return false;
+    // Заголовок поднялся в верхнюю треть экрана, прежние картинки уже ушли. У конца страницы ему
+    // не хватает прокрутки, поэтому там реплика звучит раньше, чтобы не слиться с последней.
+    const top = h.getBoundingClientRect().top + y;
+    return y >= Math.min(top - innerHeight * .35, Math.max(top - innerHeight * .85, way - innerHeight * .3));
   };
   const speak = () => {
     const [, text, mood, jump] = lines[next], [eyes, mouth = eyes] = mood.split(' ');
@@ -95,15 +106,30 @@ async function start() {
   } else {
     // задержка 160 мс, чтобы он не метался, когда курсор просто пролетает мимо
     const later = (f: () => void) => { clearTimeout(hover); hover = window.setTimeout(f, 160); };
-    cards.forEach((c, i) => {
-      c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') later(() => toCard(i)); });
-      c.addEventListener('pointerleave', () => clearTimeout(hover));
-      c.addEventListener('focus', () => toCard(i));
+    // следим за движением, а не за входом на карточку: курсор мог стоять на ней ещё до загрузки или приехать туда с прокруткой
+    let aim = -1, mouse = !matchMedia('(hover: none)').matches;
+    addEventListener('pointermove', (e) => {
+      mouse = e.pointerType === 'mouse';
+      const i = mouse ? cards.indexOf((e.target as Element).closest?.('.cover') as HTMLAnchorElement) : -1;
+      if (!mouse || i === aim) return;
+      aim = i; clearTimeout(hover);
+      if (i >= 0 && i !== at) later(() => { aim = -1; toCard(i); });
     });
-    if (matchMedia('(hover: none)').matches) addEventListener('scroll', () => later(() => {
-      const d = cards.map((c) => { const r = c.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2); }), m = Math.min(...d);
+    document.addEventListener('pointerleave', () => { if (aim >= 0) { aim = -1; clearTimeout(hover); } });
+    cards.forEach((c, i) => c.addEventListener('focus', () => toCard(i)));
+    // прокрутка остановилась: на карточку под курсором, иначе на ближайшую к центру (мышью - только если его карточка уехала из ленты)
+    const box = document.querySelector('.covers')!;
+    const settle = (strip: boolean) => later(() => {
+      aim = -1;
+      if (strip !== box.scrollWidth > box.clientWidth) return; // лента листается вбок, сетка - вместе со страницей
+      const under = !mouse ? -1 : cards.findIndex((c, i) => c.matches(':hover') && Math.abs(middle(i) - layer.clientWidth / 2) < (layer.clientWidth + c.clientWidth) / 2 - u.size); // виден ли край под курсором
+      if (under >= 0) return toCard(under);
+      if (mouse && inside(at)) return;
+      const d = cards.map((c, i) => { const r = c.getBoundingClientRect(); return Math.abs(strip ? middle(i) - layer.clientWidth / 2 : r.top + r.height / 2 - innerHeight / 2); }), m = Math.min(...d);
       if (d[at] > m + 20) toCard(d.indexOf(m));
-    }), { passive: true });
+    });
+    box.addEventListener('scroll', () => settle(true), { passive: true });
+    addEventListener('scroll', () => settle(false), { passive: true });
   }
 
   // клик по самому персонажу; под меню и лайтбоксом он не отзывается
@@ -122,7 +148,7 @@ async function start() {
     const dt = (now - last) / 1000, [x, y] = spot(); last = now;
     if (u.jumping) Object.assign(u.want ?? u.jumping, { x, y }); // страницу прокрутили во время прыжка
     else u.place(x, y);
-    const off = !u.jumping && (u.py < 0 || u.py - u.size * 1.5 > innerHeight);
+    const off = !u.jumping && (u.py < 0 || u.py - u.size * 1.5 > innerHeight || Math.abs(u.px - layer.clientWidth / 2) > layer.clientWidth / 2 + u.size);
     say.hidden = off;
     if (!off && !covered()) {
       if (still) { u.s.stretch.x = u.s.stretch.to; u.pose(1); u.render(); } else u.update(dt);
