@@ -1,23 +1,17 @@
 // Поведение UDO на сайте: на обложках прыгает по карточкам, в проекте сидит в углу и говорит.
 // Сам персонаж (модель, шейдер, прыжок) лежит в udo.js.
-import { Udo } from './udo.js';
+import { LINES } from '../data/udo-lines';
+import { MOODS, Udo } from './udo.js';
 
-// Все реплики. Язык текста указан в say.lang ниже.
-const LINES = [
-  'Это {title}. Листай, я посижу тут.',   // проект открыт
-  'Тут начинается самое интересное.',     // прокручена 1/3
-  'Я тоже 3D, если что.',                 // прокручено 2/3
-  'Всё! Возвращаемся к проектам?',        // конец
-  // остальные звучат при клике на персонажа, в случайном порядке
-  'Ай, щекотно!',
-  'Я из пластилина, мне не больно.',
-  'Ещё!',
-];
-const POKE = LINES.slice(4);
+// Реплики в проектах лежат в src/data/udo-lines.ts, а эти звучат при клике на персонажа, в случайном порядке
+const POKE = ['Hee hee, that tickles!', "Boop! Good thing I'm clay.", 'Again, again!',
+  "Careful, you'll leave a fingerprint.", 'I felt that in both ears.', 'Do I look rounder now?', 'You found my secret button.', "Was that a hug? I'll take it."];
+const SHOW = 5000, PAUSE = 3000; // реплика видна 5 с, новая появляется не чаще раза в 3 с
 
 type From = { x: number; y: number; time: number; path: string; mode: string };
 const KEY = 'udo', root = document.documentElement, title = document.body.dataset.project, mode = title ? 'project' : 'covers';
 const cards = [...document.querySelectorAll<HTMLAnchorElement>('.cover')], tops = cards.map((c) => c.querySelector('.cover-image')!);
+const lines = title ? LINES[location.pathname.split('/').filter(Boolean).at(-1)!] ?? [] : [];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const size = () => parseFloat(getComputedStyle(root).getPropertyValue('--udo')); // рост задан в global.css вместе с отступами
 
@@ -29,17 +23,17 @@ const fresh = (f?: From) => f && f.mode !== mode && Date.now() - f.time < 10000 
 
 async function start() {
   const layer = document.createElement('div'), say = document.createElement('div');
-  layer.id = 'udo'; say.lang = 'ru'; say.setAttribute('role', 'status');
+  layer.id = 'udo'; say.setAttribute('role', 'status');
   layer.append(say); document.body.append(layer);
   const from = take();
   const u: any = await Udo.create({ src: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/models/udo.glb`, size: size(), parent: layer, still })
     .catch((e) => { layer.remove(); throw e; });
 
-  let at = 0, seen = 0, hover = 0, sayT = 0;
+  let at = 0, hover = 0, sayT = 0, seen = -1, next = -1, nextT = 0, said = -PAUSE, landed = false;
   // точка, где стоит персонаж: верх карточки или правый нижний угол
   const top = (i: number) => { const r = tops[i].getBoundingClientRect(); return [r.left + r.width / 2, r.top + 3]; };
   const spot = () => title ? [layer.clientWidth - Math.max(64, u.size * .75), innerHeight - 22] : top(at);
-  const talk = (t: string, ms = 5000) => { say.textContent = t.replace('{title}', () => title!); say.style.opacity = '1'; clearTimeout(sayT); sayT = window.setTimeout(hush, ms); };
+  const talk = (t: string, ms: number) => { say.textContent = t; say.style.opacity = '1'; clearTimeout(sayT); sayT = window.setTimeout(hush, ms); };
   const hush = () => { say.style.opacity = '0'; };
   const go = (land?: () => void) => { const [x, y] = spot(); if (still) { u.place(x, y); land?.(); } else u.jump(x, y, land); };
   const toCard = (i: number) => {
@@ -57,11 +51,31 @@ async function start() {
     }
     if (f) { u.place(f.x, f.y); go(land); } else { const [x, y] = spot(); u.place(x, y); land?.(); }
   };
-  arrive(fresh(from), () => { if (title && !seen) talk(LINES[0]); });
+  // Реплики идут по порядку. Если за паузу промелькнуло несколько мест, звучит только последняя.
+  const heads = [...document.querySelectorAll<HTMLElement>('main h2, main h3')];
+  const reached = ([when]: (typeof lines)[number]) => {
+    if (when === 'start') return true;
+    if (typeof when === 'string') return (heads.find((h) => h.textContent!.trim() === when)?.getBoundingClientRect().top ?? Infinity) < innerHeight * .85;
+    const way = root.scrollHeight - innerHeight;
+    return way > 0 && scrollY / way * 100 >= when - .5;
+  };
+  const speak = () => {
+    const [, text, mood, jump] = lines[next], [eyes, mouth = eyes] = mood.split(' ');
+    MOODS[mood as keyof typeof MOODS] ??= [MOODS[eyes as keyof typeof MOODS][0], MOODS[mouth as keyof typeof MOODS][1]];
+    said = performance.now(); talk(text, SHOW); u.mood(mood, SHOW);
+    if (jump) go();
+  };
+  const check = () => {
+    const i = landed ? lines.findLastIndex(reached) : -1;
+    if (i <= seen) return;
+    seen = next = i; clearTimeout(nextT);
+    nextT = window.setTimeout(speak, Math.max(0, said + PAUSE - performance.now()));
+  };
+  arrive(fresh(from), () => { landed = true; check(); });
 
   // Уход со страницы. Ctrl+клик и новая вкладка сюда не попадают.
   addEventListener('pagehide', () => {
-    clearTimeout(hover); hush();
+    clearTimeout(hover); clearTimeout(nextT); hush();
     try { sessionStorage.setItem(KEY, JSON.stringify({ x: u.px, y: u.py, time: Date.now(), path: location.pathname, mode })); } catch { /* хранилище закрыто */ }
   });
   // «Назад» из кэша браузера: страница оживает раньше, чем прежняя успеет сделать запись, поэтому ждём её до 0,3 с
@@ -77,12 +91,7 @@ async function start() {
   });
 
   if (title) {
-    const main = document.querySelector('main')!;
-    addEventListener('scroll', () => {
-      const r = main.getBoundingClientRect(), way = r.height - innerHeight, i = way > 0 ? Math.floor(-r.top / way * 3 + .01) : 0;
-      if (i <= seen || seen >= 3) return;
-      seen = Math.min(i, 3); talk(LINES[seen]); u.mood(seen === 3 ? 'wow' : 'happy', 1600);
-    }, { passive: true });
+    addEventListener('scroll', check, { passive: true });
   } else {
     // задержка 160 мс, чтобы он не метался, когда курсор просто пролетает мимо
     const later = (f: () => void) => { clearTimeout(hover); hover = window.setTimeout(f, 160); };
