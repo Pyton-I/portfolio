@@ -2,7 +2,8 @@
 @font-face { font-family: Site; src: url('../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; size-adjust: 97%; unicode-range: U+0000-02FF, U+1E00-1EFF, U+2000-20CF, U+2122, U+2190-2193, U+2212; }
 @font-face { font-family: Site; src: url('../../node_modules/@fontsource-variable/mulish/files/mulish-cyrillic-wght-normal.woff2') format('woff2'); font-weight: 300 900; font-display: swap; size-adjust: 94.5%; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 
-:root { --bg: #1a1b1d; --panel: #1e1f21; --light: #eee; --text: #888; --nav: #555; --caption: #59595a; color-scheme: dark; }
+:root { --bg: #1a1b1d; --panel: #1e1f21; --light: #eee; --text: #888; --nav: #555; --caption: #59595a; --udo: 110px; color-scheme: dark; }
+@media (max-width: 700px) { :root { --udo: 90px; } }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
 body { margin: 0; color: var(--text); font: 300 18px/24px Site, 'Helvetica Neue', Arial, sans-serif; overflow-wrap: break-word; }
@@ -29,9 +30,9 @@ footer { padding: 60px 5%; text-align: center; color: var(--nav); line-height: 1
 footer span { margin-right: 10px; }
 footer a:hover { color: var(--light); }
 
-/* обложки */
-.covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 2%; max-width: calc(100vw - 24px); margin: 0 auto; padding-top: 64px; }
-.cover { display: block; padding-bottom: 8%; text-align: center; }
+/* обложки; --udo: рост помощника, под него оставлено место над каждым рядом */
+.covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--udo) + 6px) 2%; max-width: calc(100vw - 24px); margin: 0 auto; padding: calc(var(--udo) - 20px) 0 32px; }
+.cover { display: block; text-align: center; }
 .cover-image { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; background: #212224; }
 .cover-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cover-image .hover { visibility: hidden; }
@@ -108,12 +109,18 @@ a[data-zoom] { cursor: zoom-in; }
 #lightbox .next { right: 0; top: calc(50% - 24px); }
 #lightbox .close { right: 0; top: 0; }
 
+/* помощник UDO: выше страницы, но ниже лайтбокса (dialog всегда поверх) */
+#udo { position: fixed; inset: 0; z-index: 5; overflow: clip; pointer-events: none; }
+#udo div { position: absolute; left: 0; top: 0; width: max-content; max-width: 230px; padding: 10px 16px; border-radius: 18px; background: var(--light); color: var(--bg); font-size: 15px; font-weight: 700; line-height: 1.35; opacity: 0; transition: opacity .2s; }
+.menu-open #udo { visibility: hidden; }
+.udo-over, .udo-over * { cursor: pointer !important; }
+
 /* внутри проектов остаются поля по краям */
 @media (max-width: 1500px) { main:not(:has(.covers)) { padding: 0 5%; } }
 
 @media (max-width: 932px) {
   main { padding: 0 5%; }
-  .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; padding-top: 29px; }
+  .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
   .cover h2 { font-size: 18px; line-height: 21px; }
   .cover p { line-height: 20px; }
   .site-header { padding: 40px 5%; }
@@ -147,7 +154,7 @@ a[data-zoom] { cursor: zoom-in; }
 @media (max-width: 540px) {
   .site-header { padding-block: 30px; }
   .logo { font-size: 24px; line-height: 21px; }
-  .covers { grid-template-columns: minmax(0, 1fr); padding-top: 25px; }
+  .covers { grid-template-columns: minmax(0, 1fr); }
   .cover h2 { font-size: 17px; }
   .masthead-title { font-size: 29px; line-height: 29px; }
   .masthead > div { font-size: 17px; }
