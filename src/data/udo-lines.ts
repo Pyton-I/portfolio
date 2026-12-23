@@ -38,7 +38,7 @@ export const LINES: Record<string, Line[]> = {
   ],
   'tarot': [
     ['start', 'The cards say: you will scroll down.', 'serious'],
-    [50, 'Blue is spirit. Pink is feelings. Yellow is me.', 'happy'],
+    [50, 'Blue is spirit. Pink is feelings. Green is a witch.', 'happy'],
     ['Preview version', "All 78 cards. That's the real magic.", 'wow', true],
     [100, 'My future is clear: more clay.', 'calm'],
   ],

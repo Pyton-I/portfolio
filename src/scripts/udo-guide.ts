@@ -1,5 +1,6 @@
 // Поведение UDO на сайте: на обложках прыгает по карточкам, в проекте сидит в углу и говорит.
 // Сам персонаж (модель, шейдер, прыжок) лежит в udo.js.
+import { COSTUMES } from '../data/udo-costumes';
 import { LINES } from '../data/udo-lines';
 import { MOODS, Udo } from './udo.js';
 
@@ -11,7 +12,7 @@ const SHOW = 5000, PAUSE = 3000; // реплика видна 5 с, новая �
 type From = { x: number; y: number; time: number; path: string; mode: string };
 const KEY = 'udo', root = document.documentElement, title = document.body.dataset.project, mode = title ? 'project' : 'covers';
 const cards = [...document.querySelectorAll<HTMLAnchorElement>('.cover')], tops = cards.map((c) => c.querySelector('.cover-image')!);
-const lines = title ? LINES[location.pathname.split('/').filter(Boolean).at(-1)!] ?? [] : [];
+const page = location.pathname.split('/').filter(Boolean).at(-1)!, lines = title ? LINES[page] ?? [] : [], costume = title ? COSTUMES[page] : undefined;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const size = () => parseFloat(getComputedStyle(root).getPropertyValue('--udo')); // рост задан в global.css вместе с отступами
 
@@ -26,7 +27,8 @@ async function start() {
   layer.id = 'udo'; say.setAttribute('role', 'status');
   layer.append(say); document.body.append(layer);
   const from = take();
-  const u: any = await Udo.create({ src: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/models/udo.glb`, size: size(), parent: layer, still })
+  const models = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/models`;
+  const u: any = await Udo.create({ src: `${models}/udo.glb`, size: size(), parent: layer, still, costume: costume && { ...costume, src: `${models}/costumes/${costume.file}.glb` } })
     .catch((e) => { layer.remove(); throw e; });
 
   let at = 0, hover = 0, sayT = 0, seen = -1, next = -1, nextT = 0, said = -PAUSE, landed = false;
