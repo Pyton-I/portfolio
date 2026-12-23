@@ -1,7 +1,7 @@
 :root { --bg: #141517; --panel: #1e1f21; --field: #2a2b2e; --line: #37383c; --text: #d6d7d9; --dim: #96989d; --accent: #ffb020; color-scheme: dark; }
 * { box-sizing: border-box; }
-body { margin: 0; height: 100vh; display: grid; grid-template: 52px 1fr / 1fr 344px; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, 'Segoe UI', sans-serif; }
-header { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+body { margin: 0; height: 100vh; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 344px; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, 'Segoe UI', sans-serif; }
+header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
 button, select, input, textarea { font: inherit; color: inherit; background: var(--field); border: 1px solid var(--line); border-radius: 6px; }
 button { padding: 6px 12px; cursor: pointer; white-space: nowrap; }
 button:hover:not(:disabled) { background: #383a3e; }
