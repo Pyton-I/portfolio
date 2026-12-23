@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "edit": "node editor/start.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "media": "node scripts/media.mjs",

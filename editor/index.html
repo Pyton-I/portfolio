@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Редактор портфолио</title>
+  <link rel="icon" href="/portfolio/icon-180.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <select id="pages" aria-label="Страница"></select>
+    <button id="new">+ Новый проект</button>
+    <span class="sep"></span>
+    <button id="undo" title="Отменить (Ctrl+Z)" aria-label="Отменить">↶</button>
+    <button id="redo" title="Вернуть (Ctrl+Shift+Z)" aria-label="Вернуть">↷</button>
+    <span id="status" role="status"></span>
+    <span class="grow"></span>
+    <div class="seg" id="device">
+      <button data-w="1440" class="on">Компьютер</button><button data-w="820">Планшет</button><button data-w="390">Телефон</button>
+    </div>
+    <button id="view" aria-pressed="false" title="Посмотреть страницу без рамок: ссылки и UDO работают">Просмотр</button>
+    <button id="publish" class="main" title="Отправить правки на сайт">Опубликовать</button>
+  </header>
+  <main id="stage"><iframe id="frame" title="Сайт"></iframe></main>
+  <aside id="panel"></aside>
+  <div id="toast" role="alert"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

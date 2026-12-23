@@ -35,6 +35,7 @@ for (const f of pages) {
 for (const f of files.filter((f) => /\.(html|css|js)$/.test(f)))
   if (/myportfolio\.com|adobe\.(com|io)|typekit/i.test(fs.readFileSync(f, 'utf8'))) errors.push(`${f}: упоминание серверов Adobe`);
 const unused = files.filter((f) => /[\\/]media[\\/]/.test(f) && !used.has(path.normalize(f)));
+if (!pages.length) errors.push('в сборке нет ни одной страницы');
 if (size > 300e6) errors.push('сайт больше 300 МБ');
 console.log(`страниц ${pages.length}, ссылок ${links}, img ${images}, файлов ${files.length}, размер ${(size / 1e6).toFixed(1)} МБ, неиспользуемых медиа ${unused.length}`);
 if (errors.length) { console.error([...new Set(errors)].slice(0, 40).join('\n')); process.exit(1); }

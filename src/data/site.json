@@ -1,0 +1,16 @@
+{
+  "name": "Anton Pylypovych",
+  "nav": {
+    "graphic": "Graphic Design",
+    "3d": "3D Design",
+    "contact": "Contact"
+  },
+  "footer": "Back to Top",
+  "contact": {
+    "title": "Contact",
+    "name": "Name *",
+    "email": "Email Address *",
+    "message": "Message *",
+    "button": "Submit"
+  }
+}

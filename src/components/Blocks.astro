@@ -3,10 +3,11 @@ import type { CollectionEntry } from 'astro:content';
 import { marked } from 'marked';
 import Icon from './Icon.astro';
 import Picture from './Picture.astro';
-import { media, url } from '../lib/site';
+import { EDIT, mark, media, url } from '../lib/site';
+import { css, tagRole } from '../lib/style.js';
 type Project = CollectionEntry<'projects'>['data'];
-interface Props { project: Project; blocks: Project['blocks']; share?: number }
-const { project, blocks, share = 1 } = Astro.props;
+interface Props { project: Project; blocks: Project['blocks']; share?: number; path?: string }
+const { project, blocks, share = 1, path = 'blocks' } = Astro.props;
 
 type Img = { src: string; alt?: string; caption?: string };
 // alt: подпись, иначе «Название, render N» по порядку на странице
@@ -18,39 +19,47 @@ const big = (id: string) => url(media(id).files!.at(-1)![1]);
 const ratio = (id: string) => media(id).width / media(id).height;
 const rows = <T,>(a: T[], n: number) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 const full = 1400 * share;
+type Styles = Record<string, Parameters<typeof css>[0]> | undefined;
+const look = (styles: Styles, role: string) => css(styles?.[role]) || undefined;
+const rich = (b: { text: string; styles?: Styles }) => (marked.parse(b.text) as string).replace(/<(h[1-6]|p|ul|ol)>/g, (tag, t) => {
+  const s = look(b.styles, tagRole(t));
+  return s ? `<${t} style="${s}">` : tag;
+});
 ---
-{blocks.map((b) => {
+{EDIT && !blocks.length && <div {...mark({ empty: path })} />}
+{blocks.map((b, n) => {
+  const id = `${path}.${n}`, at = mark({ b: id }), cap = { style: look('styles' in b ? b.styles : undefined, 'caption') };
   const pad = `margin-bottom:${b.space}px`;
-  if (b.type === 'text') return <div class="block text" style={pad} set:html={marked.parse(b.text)} />;
+  if (b.type === 'text') return <div class="block text" style={pad} {...at} set:html={rich(b)} />;
   if (b.type === 'links') return (
-    <p class="block links" style={pad}>{b.items.map((l) => l.icon ? <a class="round" href={l.url} target="_blank" rel="noopener" aria-label={l.label} title={l.label}><Icon name={l.icon} size={20} /></a> : l.url ? <a href={l.url} target="_blank" rel="noopener">{l.label}</a> : <span>{l.label}</span>)}</p>
+    <p class="block links" style={pad} {...at}>{b.items.map((l) => l.icon ? <a class="round" href={l.url} target="_blank" rel="noopener" aria-label={l.label} title={l.label}><Icon name={l.icon} size={20} /></a> : l.url ? <a href={l.url} style={look(b.styles, 'button')} target="_blank" rel="noopener">{l.label}</a> : <span style={look(b.styles, 'button')}>{l.label}</span>)}</p>
   );
   if (b.type === 'columns') {
     const sum = b.columns.reduce((s, c) => s + c.width, 0);
     return (
-      <div class="block columns" style={`--gap:${b.gap}px;${pad}`}>
-        {b.columns.map((c) => <div style={`flex-grow:${c.width}`}><Astro.self project={project} blocks={c.blocks} share={share * c.width / sum} /></div>)}
+      <div class="block columns" style={`--gap:${b.gap}px;${pad}`} {...at}>
+        {b.columns.map((c, i) => <div style={`flex-grow:${c.width}`}><Astro.self project={project} blocks={c.blocks} share={share * c.width / sum} path={`${id}.columns.${i}.blocks`} /></div>)}
       </div>
     );
   }
   if (b.type === 'image') return (
-    <figure class="block image" style={pad}>
+    <figure class="block image" style={pad} {...at}>
       <a href={big(b.src)} data-zoom style={`max-width:${media(b.src).width}px${b.width ? `;width:${b.width}%` : ''}`}>
         <Picture id={b.src} alt={alt(b)} sizes={`(max-width: 600px) 92vw, ${Math.ceil(Math.min(full * (b.width ?? 100) / 100, media(b.src).width))}px`} />
       </a>
-      {b.caption && <figcaption>{b.caption}</figcaption>}
+      {b.caption && <figcaption {...cap} {...mark({ f: `${id}.caption`, r: 'caption' })}>{b.caption}</figcaption>}
     </figure>
   );
   if (b.type === 'grid') return (
-    <div class="block grid" style={`--gap:${b.gap}px;${pad}`}>
+    <div class="block grid" style={`--gap:${b.gap}px;${pad}`} {...at}>
       {rows(b.images, b.columns).map((row) => {
         const sum = row.reduce((s, im) => s + ratio(im.src), 0);
         return (
           <div class="row">
             {row.map((im) => (
-              <a href={big(im.src)} data-zoom style={`flex-grow:${ratio(im.src).toFixed(4)}`}>
+              <a href={big(im.src)} data-zoom style={`flex-grow:${ratio(im.src).toFixed(4)}`} {...mark({ i: `${id}.images.${b.images.indexOf(im)}` })}>
                 <Picture id={im.src} alt={alt(im)} sizes={`(max-width: 600px) 92vw, ${Math.ceil((full * ratio(im.src)) / sum)}px`} />
-                {im.caption && <span class="caption">{im.caption}</span>}
+                {im.caption && <span class="caption" {...cap} {...mark({ f: `${id}.images.${b.images.indexOf(im)}.caption`, r: 'caption' })}>{im.caption}</span>}
               </a>
             ))}
           </div>
@@ -61,27 +70,27 @@ const full = 1400 * share;
   if (b.type === 'video') {
     const v = media(b.src);
     return (
-      <figure class="block video" style={pad}>
+      <figure class="block video" style={pad} {...at}>
         <video src={url(v.video!)} poster={url(v.poster!)} width={v.width} height={v.height} playsinline
           controls={!b.autoplay} autoplay={b.autoplay} loop={b.autoplay} muted={b.autoplay} preload={b.autoplay ? 'metadata' : 'none'}
           aria-label={b.caption ?? `${project.title}, video`} />
-        {b.caption && <figcaption>{b.caption}</figcaption>}
+        {b.caption && <figcaption {...cap} {...mark({ f: `${id}.caption`, r: 'caption' })}>{b.caption}</figcaption>}
       </figure>
     );
   }
   if (b.type === 'model' && b.shader === 'cel') return (
-    <figure class="block" style={pad}>
+    <figure class="block" style={pad} {...at}>
       <div class="cel" style={{ aspectRatio: b.ratio, background: b.background }} data-src={url(b.src)} data-alt={b.alt ?? `${project.title}, 3D model`}>
         {b.poster && <img src={url(b.poster)} width="1080" height={Math.round(1080 / b.ratio)} alt={b.alt ?? `${project.title}, 3D model`} loading="lazy" decoding="async" />}
       </div>
-      {b.caption && <figcaption>{b.caption}</figcaption>}
+      {b.caption && <figcaption {...cap} {...mark({ f: `${id}.caption`, r: 'caption' })}>{b.caption}</figcaption>}
     </figure>
   );
   if (b.type === 'model') return (
-    <figure class="block model" style={pad}>
+    <figure class="block model" style={pad} {...at}>
       <model-viewer src={url(b.src)} poster={b.poster ? big(b.poster) : undefined} alt={b.alt ?? `${project.title}, 3D model`}
         camera-controls touch-action="pan-y" shadow-intensity="1" loading="lazy" />
-      {b.caption && <figcaption>{b.caption}</figcaption>}
+      {b.caption && <figcaption {...cap} {...mark({ f: `${id}.caption`, r: 'caption' })}>{b.caption}</figcaption>}
     </figure>
   );
 })}

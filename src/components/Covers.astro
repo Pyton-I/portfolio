@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Picture from './Picture.astro';
-import { url } from '../lib/site';
+import { EDIT, mark, url } from '../lib/site';
+import { css } from '../lib/style.js';
 interface Props { projects: CollectionEntry<'projects'>[] }
 const { projects } = Astro.props;
 const sizes = '(max-width: 540px) 92vw, (max-width: 700px) 45vw, (max-width: 932px) 42vw, 30vw';
@@ -10,14 +11,15 @@ const sizes = '(max-width: 540px) 92vw, (max-width: 700px) 45vw, (max-width: 932
   <div class="covers">
     {projects.map(({ id, data: p }, i) => {
       const Tag = p.draft ? 'div' : 'a';
+      const text = (f: string, r: string) => ({ style: css(p.styles?.[r]) || undefined, ...mark({ f, r }) });
       return (
-        <Tag class="cover" href={p.draft ? undefined : url(`${id}/`)}>
+        <Tag class="cover" href={p.draft ? undefined : url(`${id}/`)} {...mark({ p: id })}>
           <div class="cover-image">
             <Picture id={p.cover} alt={p.title} sizes={sizes} eager={i < 4} />
             {p.coverHover && <Picture id={p.coverHover} alt="" sizes={sizes} class="hover" />}
           </div>
-          <h2>{p.title}</h2>
-          {p.subtitle && <p>{p.subtitle}</p>}
+          <h2 {...text('title', 'coverTitle')}>{p.title}</h2>
+          {(p.subtitle || EDIT) && <p {...text('subtitle', 'coverText')}>{p.subtitle}</p>}
         </Tag>
       );
     })}

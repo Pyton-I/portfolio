@@ -12,6 +12,9 @@ img, video { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--light); outline-offset: 3px; }
 
+/* --k: во сколько раз на узком экране меньше размер, заданный в редакторе (src/lib/style.js) */
+.cover p { --k: 1; }
+
 /* шапка */
 .page { position: relative; z-index: 1; background: var(--bg); }
 .site-header { position: relative; background: var(--panel); padding: 64px 0 32px; text-align: center; }
@@ -159,6 +162,9 @@ a[data-zoom] { cursor: zoom-in; }
   .text h2 { font-size: 26px; line-height: 30px; }
   .text h3 { font-size: 21px; line-height: 25px; }
   footer { padding-block: 28px; font-size: 14px; }
+  .masthead-title { --k: .425; } .masthead > div { --k: .56; }
+  .page-header { --k: .56; } .page-header h1 { --k: .625; } .page-header p { --k: .81; } .page-header .intro { --k: .85; }
+  .cover h2 { --k: .75; } .text { --k: .89; } .text h2 { --k: .81; } .text h3 { --k: .875; } .strip { --k: .67; } footer { --k: .78; }
 }
 /* бургер появляется там же, где лента обложек сменяется сеткой (та же граница в Base.astro) */
 @media (max-width: 700px) {
@@ -173,6 +179,7 @@ a[data-zoom] { cursor: zoom-in; }
   nav { flex-direction: column; gap: 30px; padding: 0; font-size: 22px; }
   .social { gap: 20px; padding-top: 40px; }
   .social a { width: 42px; height: 42px; }
+  .site-header { --k: .625; } .logo { --k: .75; } nav { --k: .61; }
 }
 @media (max-width: 600px) {
   .row, .columns { flex-direction: column; }
@@ -189,5 +196,7 @@ a[data-zoom] { cursor: zoom-in; }
   .page-header h1 { font-size: 25px; line-height: 36px; }
   .page-header p { font-size: 15px; line-height: 19px; }
   .page-header .intro { font-size: 15px; line-height: 21px; }
+  .site-header { --k: .47; } .logo { --k: .5; } .cover h2 { --k: .71; } .masthead-title { --k: .36; } .masthead > div { --k: .53; }
+  .page-header h1 { --k: .52; } .page-header p { --k: .71; } .page-header .intro { --k: .75; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

@@ -1,17 +1,19 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import { SITE, url } from '../lib/site';
+import { EDIT, SITE, mark, texts, theme, url } from '../lib/site';
+import { themeCss } from '../lib/style.js';
 type Tab = 'graphic' | '3d' | 'contact';
-interface Props { title?: string; description?: string; image?: string; active?: Tab | Tab[]; canonical?: string; noindex?: boolean; project?: string }
-const { title, description = SITE.description, image = 'media/covers/taxatecka-cover-og.jpg', active, canonical, noindex, project } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; active?: Tab | Tab[]; canonical?: string; noindex?: boolean; project?: string; doc?: string }
+const { title, description = SITE.description, image = 'media/covers/taxatecka-cover-og.jpg', active, canonical, noindex, project, doc } = Astro.props;
+const text = texts(), look = themeCss(theme(), url());
 const full = title ? `${SITE.title} - ${title}` : SITE.title;
 const abs = (p: string) => new URL(url(p), Astro.site).href;
 const link = canonical !== undefined ? abs(canonical) : new URL(Astro.url.pathname, Astro.site).href;
 const nav = [
-  { key: 'graphic', label: 'Graphic Design', to: '' },
-  { key: '3d', label: '3D Design', to: '3d-design/' },
-  { key: 'contact', label: 'Contact', to: 'contact/' },
+  { key: 'graphic', label: text.nav.graphic, to: '' },
+  { key: '3d', label: text.nav['3d'], to: '3d-design/' },
+  { key: 'contact', label: text.nav.contact, to: 'contact/' },
 ];
 ---
 <!doctype html>
@@ -35,16 +37,17 @@ const nav = [
     <meta name="theme-color" content="#1e1f21" />
     <link rel="icon" type="image/jpeg" href={url('icon-180.jpg')} />
     <link rel="apple-touch-icon" href={url('icon-180.jpg')} />
+    {(look || EDIT) && <style is:inline id="theme" set:html={look} />}
   </head>
-  <body data-project={project}>
+  <body data-project={project} {...mark({ doc })}>
     <slot name="masthead" />
     <div class="page">
       <header class="site-header" id="top">
-        <a class="logo" href={url()}>{SITE.name}</a>
+        <a class="logo" href={url()} {...mark({ s: 'name', r: 'logo' })}>{text.name}</a>
         <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
         <div class="menu" id="menu">
           <nav aria-label="Main">
-            {nav.map((n) => <a href={url(n.to)} aria-current={[active].flat().includes(n.key) ? 'page' : undefined}>{n.label}</a>)}
+            {nav.map((n) => <a href={url(n.to)} aria-current={[active].flat().includes(n.key) ? 'page' : undefined} {...mark({ s: `nav.${n.key}`, r: 'nav' })}>{n.label}</a>)}
           </nav>
           <p class="social">
             {SITE.social.map((s) => (
@@ -54,7 +57,7 @@ const nav = [
         </div>
       </header>
       <main><slot /></main>
-      <footer><a href="#top"><span>↑</span>Back to Top</a></footer>
+      <footer><a href="#top"><span>↑</span><Fragment set:html={EDIT ? `<b style="font-weight:inherit" data-s="footer" data-r="footer">${text.footer}</b>` : text.footer} /></a></footer>
     </div>
     <script>
       const burger = document.querySelector('.burger')!;
