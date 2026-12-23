@@ -12,7 +12,7 @@ export const COSTUMES: Record<string, Costume> = {
   'tarot': { file: 'witch', body: [.2, .87, .11] },
   'spody': { file: 'artist' },
   'dolci-verdi-brand-guideline': { file: 'chef', body: [.908, .37, .09] },
-  'kopiya-other-projects': { file: 'soccer', fit: [.86, .17] },
+  'kopiya-other-projects': { file: 'soccer', hide: 'legs', fit: [.88, .09] },
   // 3D Design
   'vagrek': { file: 'pirate', body: [.94, .125, .25], hide: 'L' },
   'viking-axe': { file: 'knight' },
