@@ -1,5 +1,5 @@
-// Готовит медиа для сайта: оригиналы (вне репозитория) -> public/media + src/data/media.json
-// Запуск: npm run media            (папка оригиналов: ../portfolio-originals или переменная ORIGINALS)
+// Готовит медиа для сайта: оригиналы (в git не попадают) -> public/media + src/data/media.json
+// Запуск: npm run media            (папка оригиналов: portfolio-originals или переменная ORIGINALS)
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -8,7 +8,7 @@ import { promisify } from 'node:util';
 import sharp from 'sharp';
 
 const run = async (...args) => (await promisify(execFile)(...args)).stdout;
-export const SRC = process.env.ORIGINALS || path.resolve('../portfolio-originals');
+export const SRC = process.env.ORIGINALS || path.resolve('portfolio-originals');
 export const OUT = 'public/media';
 export const MANIFEST = 'src/data/media.json';
 const WIDTHS = [480, 960, 1600];
